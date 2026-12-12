@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  --color-bg: #100e16;
+  --color-panel: #17141f;
+  --color-panel-2: #211c2d;
+  --color-panel-3: #2a233a;
+  --color-line: #30283e;
+  --color-line-strong: #493d5d;
+  --color-ink: #f4efff;
+  --color-muted: #aca2bb;
+  --color-accent: #a8bcff;
+  --color-accent-hover: #d3ddff;
+  --color-accent-ink: #232c49;
+  --color-play: #22c55e;
+  --color-play-hover: #16a34a;
+  --color-play-ink: #04210f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background-color: #100e16;
+    color: #f4efff;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #100e16;
+    color: #f4efff;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid #a8bcff;
+    outline-offset: 2px;
+  }
+}
+
+.ludivo-grid-bg {
+  background-image:
+    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(168, 188, 255, 0.14), transparent 70%),
+    linear-gradient(to right, rgba(73, 61, 93, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(73, 61, 93, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

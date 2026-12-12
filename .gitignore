@@ -1,0 +1,8 @@
+node_modules
+dist
+.vercel
+.DS_Store
+*.log
+video/node_modules
+video/output
+video/.hyperframes
