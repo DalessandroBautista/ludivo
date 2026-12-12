@@ -5,34 +5,32 @@
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
 
-  --color-bg: #100e16;
-  --color-panel: #17141f;
-  --color-panel-2: #211c2d;
-  --color-panel-3: #2a233a;
-  --color-line: #30283e;
-  --color-line-strong: #493d5d;
+  --color-bg: #0c0b10;
+  --color-panel: #131119;
+  --color-panel-2: #1a1722;
+  --color-line: #26222f;
+  --color-line-strong: #3a3447;
   --color-ink: #f4efff;
-  --color-muted: #aca2bb;
-  --color-accent: #a8bcff;
-  --color-accent-hover: #d3ddff;
-  --color-accent-ink: #232c49;
-  --color-play: #22c55e;
-  --color-play-hover: #16a34a;
-  --color-play-ink: #04210f;
+  --color-muted: #a39cb3;
+  --color-accent: #c2a7ff;
+  --color-accent-ink: #231639;
+
+  --radius-card: 10px;
+  --radius-btn: 8px;
+  --radius-chip: 6px;
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     color-scheme: dark;
     font-family: var(--font-sans);
-    background-color: #100e16;
+    background-color: #0c0b10;
     color: #f4efff;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #100e16;
+    background-color: #0c0b10;
     color: #f4efff;
   }
 
@@ -44,28 +42,31 @@
   }
 
   button,
-  a {
+  a,
+  summary {
     cursor: pointer;
   }
 
   :focus-visible {
-    outline: 2px solid #a8bcff;
+    outline: 2px solid #c2a7ff;
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: rgba(194, 167, 255, 0.28);
+    color: #f4efff;
   }
 }
 
-.ludivo-grid-bg {
-  background-image:
-    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(168, 188, 255, 0.14), transparent 70%),
-    linear-gradient(to right, rgba(73, 61, 93, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(73, 61, 93, 0.16) 1px, transparent 1px);
-  background-size: 100% 100%, 48px 48px, 48px 48px;
+.showcase-track {
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .showcase-track {
+    transition: none;
   }
+
   *,
   *::before,
   *::after {

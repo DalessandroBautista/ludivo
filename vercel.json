@@ -2,17 +2,22 @@
   "redirects": [
     {
       "source": "/download",
-      "destination": "https://github.com/DalessandroBautista/ludivo/releases/download/v0.1.0/Ludivo_0.1.0_x64-setup.exe",
+      "destination": "https://github.com/DalessandroBautista/ludivo/releases/latest/download/Ludivo-setup.exe",
       "permanent": false
     },
     {
       "source": "/download/windows",
-      "destination": "https://github.com/DalessandroBautista/ludivo/releases/download/v0.1.0/Ludivo_0.1.0_x64-setup.exe",
+      "destination": "https://github.com/DalessandroBautista/ludivo/releases/latest/download/Ludivo-setup.exe",
+      "permanent": false
+    },
+    {
+      "source": "/download/linux",
+      "destination": "https://github.com/DalessandroBautista/ludivo/releases/latest/download/Ludivo.AppImage",
       "permanent": false
     },
     {
       "source": "/download/msi",
-      "destination": "https://github.com/DalessandroBautista/ludivo/releases/download/v0.1.0/Ludivo_0.1.0_x64_en-US.msi",
+      "destination": "https://github.com/DalessandroBautista/ludivo/releases/latest/download/Ludivo-setup.msi",
       "permanent": false
     }
   ]

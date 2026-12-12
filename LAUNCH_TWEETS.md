@@ -1,3 +1,37 @@
+# Tweets — Ludivo v0.2.0 (actualización)
+
+URL de la web: https://ludivo.vercel.app
+Descarga Windows: https://ludivo.vercel.app/download/windows
+Descarga Linux (AppImage): https://ludivo.vercel.app/download/linux
+
+---
+
+## v0.2.0 — Español
+
+Salió **Ludivo 0.2.0** 🎮
+
+• Se actualiza sola: te avisa y se instala con un clic, sin perder tu biblioteca
+• Game Pass según tu plan (PC, Ultimate, Premium, Essential) + EA Play y Ubisoft+ Classics
+• "Instalar" abre la ficha del juego en su launcher
+• Filtros nuevos con co-op offline
+• Ahora también en Linux (AppImage)
+
+https://ludivo.vercel.app
+
+## v0.2.0 — English
+
+**Ludivo 0.2.0** is out 🎮
+
+• Updates itself: one click, your library stays put
+• PC Game Pass for your plan (PC, Ultimate, Premium, Essential) + EA Play and Ubisoft+ Classics
+• "Install" opens the game's page in its own launcher
+• Regrouped filters with offline co-op
+• Now on Linux too (AppImage)
+
+https://ludivo.vercel.app
+
+---
+
 # Tweets de lanzamiento — Ludivo v0.1.0
 
 URL de la web: https://ludivo.vercel.app
