@@ -1,0 +1,147 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .launcher-pill {
+      position: absolute;
+      padding: 16px 30px;
+      border-radius: 16px;
+      background: #17141f;
+      border: 1px solid #493d5d;
+      color: #f4efff;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .headline-wrap {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 0 180px;
+    }
+    .line-a {
+      font-size: 92px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f4efff;
+      line-height: 1.05;
+    }
+    .line-b {
+      margin-top: 22px;
+      font-size: 54px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #a8bcff;
+      line-height: 1.15;
+      opacity: 0;
+    }
+    .converge-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 120px;
+      height: 120px;
+      margin-left: -60px;
+      margin-top: -60px;
+      border-radius: 28px;
+      background: #232c49;
+      border: 2px solid #a8bcff;
+      opacity: 0;
+      z-index: 20;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-hook" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="hk-p1" class="launcher-pill" style="left: 220px; top: 180px;">Steam</div>
+      <div id="hk-p2" class="launcher-pill" style="right: 230px; top: 170px;">Epic Games</div>
+      <div id="hk-p3" class="launcher-pill" style="left: 190px; top: 470px;">GOG Galaxy</div>
+      <div id="hk-p4" class="launcher-pill" style="right: 190px; top: 480px;">Xbox / Game Pass</div>
+      <div id="hk-p5" class="launcher-pill" style="left: 260px; bottom: 190px;">EA app</div>
+      <div id="hk-p6" class="launcher-pill" style="right: 260px; bottom: 180px;">Ubisoft Connect</div>
+      <div id="hk-p7" class="launcher-pill" style="left: 690px; top: 130px;">Battle.net</div>
+      <div id="hk-p8" class="launcher-pill" style="right: 680px; bottom: 130px;">Riot Games</div>
+
+      <div id="hk-headlines" class="headline-wrap">
+        <div id="hk-line-a" class="clip" data-start="0" data-duration="3.8">
+          <div id="hk-line-a-inner" class="line-a">8 launchers. 1 PC.</div>
+        </div>
+        <div id="hk-line-b" class="clip" data-start="1.35" data-duration="2.4">
+          <div id="hk-line-b-inner" class="line-b">¿Dónde instalaste ese juego?</div>
+        </div>
+      </div>
+
+      <div id="hk-converge" class="converge-dot"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    const pills = [
+      { id: "#hk-p1", sx: -110, sy: -70, visibleAtZero: true },
+      { id: "#hk-p2", sx: 110, sy: -70, visibleAtZero: true },
+      { id: "#hk-p3", sx: -140, sy: 0, visibleAtZero: false },
+      { id: "#hk-p4", sx: 140, sy: 0, visibleAtZero: false },
+      { id: "#hk-p5", sx: -110, sy: 70, visibleAtZero: true },
+      { id: "#hk-p6", sx: 110, sy: 70, visibleAtZero: true },
+      { id: "#hk-p7", sx: 0, sy: -90, visibleAtZero: false },
+      { id: "#hk-p8", sx: 0, sy: 90, visibleAtZero: false }
+    ];
+
+    pills.forEach((p, idx) => {
+      if (p.visibleAtZero) {
+        tl.set(p.id, { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)" }, 0);
+      } else {
+        tl.set(p.id, { opacity: 0, x: p.sx, y: p.sy, scale: 0.85, filter: "blur(8px)" }, 0);
+        tl.to(
+          p.id,
+          { opacity: 1, x: 0, y: 0, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "expo.out" },
+          0.12 + idx * 0.06
+        );
+      }
+      tl.to(
+        p.id,
+        { opacity: 0, x: -p.sx * 1.4, y: -p.sy * 1.4, scale: 0.4, duration: 0.42, ease: "power3.in" },
+        3.55 + idx * 0.02
+      );
+    });
+
+    gsap.set("#hk-line-a-inner", { opacity: 1, scale: 1, filter: "blur(0px)" });
+    gsap.set("#hk-line-b-inner", { opacity: 0, y: 18, filter: "blur(8px)" });
+    tl.to(
+      "#hk-line-b-inner",
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.28, ease: "power4.out" },
+      1.38
+    );
+
+    gsap.set("#hk-headlines", { opacity: 1, scale: 1, filter: "blur(0px)" });
+    tl.to(
+      "#hk-headlines",
+      { opacity: 0, scale: 0.88, filter: "blur(10px)", duration: 0.35, ease: "power3.in" },
+      3.6
+    );
+
+    gsap.set("#hk-converge", { opacity: 0, scale: 0.4 });
+    tl.to(
+      "#hk-converge",
+      { opacity: 1, scale: 1.5, duration: 0.42, ease: "power2.inOut" },
+      4.05
+    );
+
+    window.__timelines["scene-hook"] = tl;
+  </script>
+</template>

@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .window-shell {
+      position: relative;
+      width: 1620px;
+      height: 940px;
+      border-radius: 22px;
+      border: 2px solid #493d5d;
+      background: #17141f;
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+    .shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+    #lb-shot-filters {
+      opacity: 0;
+    }
+    .callout {
+      position: absolute;
+      left: 160px;
+      bottom: 84px;
+      padding: 22px 32px;
+      border-radius: 18px;
+      background: rgba(16, 14, 22, 0.94);
+      border: 1.5px solid #a8bcff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      z-index: 20;
+      opacity: 0;
+    }
+    .callout-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #a8bcff;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .callout-text {
+      margin-top: 6px;
+      font-family: "Outfit", sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #f4efff;
+    }
+    .cursor {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-library" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div id="lb-win" class="window-shell">
+        <img id="lb-shot-home" class="shot" src="assets/shot-home.png" alt="Ludivo inicio" />
+        <img id="lb-shot-filters" class="shot" src="assets/shot-filters.png" alt="Ludivo filtros" />
+      </div>
+
+      <div id="lb-callout-1" class="callout">
+        <div class="callout-kicker">Biblioteca unificada</div>
+        <div class="callout-text">Steam · Epic · GOG · Game Pass · Carpetas</div>
+      </div>
+
+      <div id="lb-callout-2" class="callout">
+        <div class="callout-kicker">Filtros por grupo</div>
+        <div class="callout-text">Co-op offline · Crossplay · Géneros reales</div>
+      </div>
+
+      <svg id="lb-cursor" class="cursor" viewBox="0 0 64 64" fill="none">
+        <path
+          d="M12 8L52 32L32 37L24 56L12 8Z"
+          fill="#f4efff"
+          stroke="#100e16"
+          stroke-width="4"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    gsap.set("#lb-win", { scale: 0.96, opacity: 0.85, x: 0, y: 0, filter: "blur(0px)" });
+    gsap.set("#lb-shot-filters", { opacity: 0 });
+    gsap.set("#lb-callout-1", { opacity: 0, y: 18, filter: "blur(6px)" });
+    gsap.set("#lb-callout-2", { opacity: 0, y: 18, filter: "blur(6px)" });
+    gsap.set("#lb-cursor", { opacity: 0, x: 1850, y: 780, scale: 1 });
+
+    tl.to("#lb-win", { scale: 1, opacity: 1, duration: 0.45, ease: "power3.out" }, 0);
+    tl.to("#lb-callout-1", { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.4);
+
+    tl.to("#lb-win", { scale: 1.18, x: -110, y: 80, duration: 1.5, ease: "power2.inOut" }, 1.1);
+    tl.to("#lb-cursor", { opacity: 1, x: 1295, y: 126, duration: 0.9, ease: "power3.out" }, 1.6);
+
+    tl.to("#lb-cursor", { scale: 0.8, duration: 0.08, ease: "power2.in" }, 2.62);
+    tl.to("#lb-cursor", { scale: 1, duration: 0.12, ease: "power2.out" }, 2.7);
+
+    tl.to("#lb-callout-1", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, 2.5);
+    tl.to("#lb-shot-filters", { opacity: 1, duration: 0.14, ease: "power2.out" }, 2.72);
+    tl.to("#lb-win", { scale: 1.06, x: 0, y: 36, duration: 0.65, ease: "power3.out" }, 2.75);
+
+    tl.to("#lb-cursor", { opacity: 0, x: 1980, y: 60, duration: 0.45, ease: "power2.in" }, 3.1);
+    tl.to("#lb-callout-2", { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 3.15);
+
+    tl.to("#lb-callout-2", { opacity: 0, duration: 0.2, ease: "power2.in" }, 5.95);
+    tl.to("#lb-win", { x: -1950, filter: "blur(12px)", duration: 0.35, ease: "power3.in" }, 6.1);
+
+    window.__timelines["scene-library"] = tl;
+  </script>
+</template>

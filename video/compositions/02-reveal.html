@@ -1,0 +1,159 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Outfit", sans-serif;
+    }
+    .center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .lockup {
+      display: flex;
+      align-items: center;
+      gap: 44px;
+    }
+    .mark-box {
+      width: 210px;
+      height: 210px;
+      position: relative;
+    }
+    .mark-svg {
+      width: 210px;
+      height: 210px;
+      display: block;
+    }
+    .wordmark {
+      font-size: 138px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #f4efff;
+      line-height: 1;
+    }
+    .tagline {
+      margin-top: 34px;
+      font-family: "Inter", sans-serif;
+      font-size: 38px;
+      font-weight: 500;
+      color: #aca2bb;
+      letter-spacing: -0.01em;
+    }
+    .expand-frame {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1620px;
+      height: 940px;
+      margin-left: -810px;
+      margin-top: -470px;
+      border-radius: 24px;
+      border: 2px solid #493d5d;
+      background: #17141f;
+      opacity: 0;
+      z-index: 20;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-reveal" data-width="1920" data-height="1080">
+    <div id="rv-center" class="center">
+      <div class="lockup">
+        <div id="rv-mark" class="mark-box">
+          <svg class="mark-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 134 134">
+            <rect id="rv-bg" x="3" y="3" width="128" height="128" rx="28" fill="#232C49" />
+            <rect id="rv-c1" x="28" y="46" width="46" height="64" rx="8" fill="#6579BF" />
+            <rect id="rv-c2" x="44" y="35" width="46" height="64" rx="8" fill="#8198E4" />
+            <rect id="rv-c3" x="60" y="24" width="46" height="64" rx="8" fill="#A8BCFF" />
+            <path
+              id="rv-play"
+              d="M75 44.5Q75 42 77.05 43.43L92.95 54.57Q95 56 92.95 57.43L77.05 68.57Q75 70 75 67.5Z"
+              fill="#232C49"
+            />
+          </svg>
+        </div>
+
+        <div id="rv-word" class="clip" data-start="0.55" data-duration="2.8">
+          <div id="rv-word-inner" class="wordmark">Ludivo</div>
+        </div>
+      </div>
+
+      <div id="rv-tag" class="clip" data-start="1.1" data-duration="2.25">
+        <div id="rv-tag-inner" class="tagline" data-var-text="headline">
+          Toda tu biblioteca, en un solo lugar
+        </div>
+      </div>
+    </div>
+
+    <div id="rv-expand" class="expand-frame" data-layout-allow-occlusion></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#rv-bg",
+      { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" },
+      { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" },
+      0
+    );
+    tl.fromTo(
+      "#rv-c1",
+      { opacity: 0, y: 20, x: -12 },
+      { opacity: 1, y: 0, x: 0, duration: 0.38, ease: "expo.out" },
+      0.16
+    );
+    tl.fromTo(
+      "#rv-c2",
+      { opacity: 0, y: 20, x: -12 },
+      { opacity: 1, y: 0, x: 0, duration: 0.38, ease: "expo.out" },
+      0.26
+    );
+    tl.fromTo(
+      "#rv-c3",
+      { opacity: 0, y: 20, x: -12 },
+      { opacity: 1, y: 0, x: 0, duration: 0.38, ease: "expo.out" },
+      0.36
+    );
+    tl.fromTo(
+      "#rv-play",
+      { opacity: 0, scale: 0.4, transformOrigin: "84px 56px" },
+      { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.4)" },
+      0.55
+    );
+
+    tl.fromTo(
+      "#rv-word-inner",
+      { opacity: 0, x: -24, filter: "blur(10px)" },
+      { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.36, ease: "power4.out" },
+      0.6
+    );
+
+    tl.fromTo(
+      "#rv-tag-inner",
+      { opacity: 0, y: 14, filter: "blur(6px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.32, ease: "power4.out" },
+      1.15
+    );
+
+    tl.set("#rv-center", { opacity: 1, scale: 1 }, 0);
+    tl.to(
+      "#rv-center",
+      { opacity: 0, scale: 0.94, duration: 0.25, ease: "power2.in" },
+      3.1
+    );
+
+    tl.set("#rv-expand", { opacity: 0, scale: 0.45 }, 0);
+    tl.to(
+      "#rv-expand",
+      { opacity: 1, scale: 1, duration: 0.55, ease: "expo.out" },
+      3.35
+    );
+
+    window.__timelines["scene-reveal"] = tl;
+  </script>
+</template>

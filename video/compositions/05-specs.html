@@ -1,0 +1,116 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+    .wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 210px;
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      font-weight: 600;
+      color: #a8bcff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .grid {
+      margin-top: 38px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .card {
+      border-radius: 24px;
+      background: #17141f;
+      border: 1.5px solid #30283e;
+      padding: 46px 48px;
+    }
+    .val {
+      font-family: "Outfit", sans-serif;
+      font-size: 74px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f4efff;
+      line-height: 1.05;
+    }
+    .val.green {
+      color: #22c55e;
+    }
+    .val.indigo {
+      color: #a8bcff;
+    }
+    .label {
+      margin-top: 12px;
+      font-size: 28px;
+      font-weight: 500;
+      color: #aca2bb;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-specs" data-width="1920" data-height="1080">
+    <div class="wrap">
+      <div id="sp-kicker" class="clip" data-start="0.05" data-duration="3.2">
+        <div id="sp-kicker-in" class="kicker">Ingeniería liviana</div>
+      </div>
+
+      <div class="grid">
+        <div id="sp-c1" class="card">
+          <div class="val green">4.52 MiB</div>
+          <div class="label">Instalador Windows (.exe)</div>
+        </div>
+        <div id="sp-c2" class="card">
+          <div class="val indigo">Rust + Tauri 2</div>
+          <div class="label">Nativo, sin Electron</div>
+        </div>
+        <div id="sp-c3" class="card">
+          <div class="val">SQLite</div>
+          <div class="label">100% local y portable</div>
+        </div>
+        <div id="sp-c4" class="card">
+          <div class="val">0 cuentas</div>
+          <div class="label">Sin login ni telemetría</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#sp-kicker-in",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" },
+      0.08
+    );
+
+    ["#sp-c1", "#sp-c2", "#sp-c3", "#sp-c4"].forEach((sel, idx) => {
+      tl.fromTo(
+        sel,
+        { opacity: 0, y: 24, scale: 0.94, filter: "blur(8px)" },
+        { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.34, ease: "expo.out" },
+        0.22 + idx * 0.18
+      );
+    });
+
+    tl.fromTo(
+      ".wrap",
+      { opacity: 1, scale: 1, filter: "blur(0px)" },
+      { opacity: 0, scale: 0.92, filter: "blur(8px)", duration: 0.3, ease: "power2.in" },
+      3.1
+    );
+
+    window.__timelines["scene-specs"] = tl;
+  </script>
+</template>
