@@ -1,4 +1,4 @@
-import type { Copy } from "../i18n";
+import type { Copy } from "../i18n/index";
 
 interface LaunchVideoProps {
   t: Copy;
@@ -6,18 +6,23 @@ interface LaunchVideoProps {
 
 export function LaunchVideo({ t }: LaunchVideoProps) {
   return (
-    <section className="mt-16">
-      <h2 className="text-center text-[13px] font-medium uppercase tracking-[.08em] text-muted">
-        {t.video.title}
-      </h2>
-      <div className="mt-4 overflow-hidden rounded-card border border-line bg-panel">
+    <section id="video" className="video-section" aria-labelledby="video-title" data-reveal>
+      <div className="section-heading">
+        <p className="eyebrow">{t.video.eyebrow}</p>
+        <h2 id="video-title">{t.video.title}</h2>
+        <p>{t.video.description}</p>
+      </div>
+      <div className="video-frame">
         <video
           controls
           preload="none"
-          poster="/screenshots/01-home.png"
-          className="aspect-video w-full"
-          src="/media/ludivo-launch.mp4"
-        />
+          poster="/screenshots/01-home-960.webp"
+          width="1920"
+          height="1080"
+          aria-label={t.video.description}
+        >
+          <source src="/media/ludivo-launch.mp4" type="video/mp4" />
+        </video>
       </div>
     </section>
   );

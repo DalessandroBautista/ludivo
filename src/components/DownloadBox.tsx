@@ -1,140 +1,147 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Check, Copy as CopyIcon, Download } from "lucide-react";
-import { INSTALLER_INFO, type Copy } from "../i18n";
+import { useEffect, useRef, useState } from "react";
+import { Check, Copy, Download, Monitor, ShieldCheck, TerminalSquare } from "lucide-react";
+import { INSTALLER_INFO, type Copy as CopyType } from "../i18n/index";
 
 interface DownloadBoxProps {
-  t: Copy;
+  t: CopyType;
 }
 
-function Row({ label, children }: { label: string; children: ReactNode }) {
+interface DownloadArtifactProps {
+  label: string;
+  fileName: string;
+  size: string;
+  sha256: string;
+  href: string;
+  recommended?: boolean;
+  t: CopyType;
+}
+
+function DownloadArtifact({
+  label,
+  fileName,
+  size,
+  sha256,
+  href,
+  recommended = false,
+  t
+}: DownloadArtifactProps) {
+  const [copyState, setCopyState] = useState<"copied" | "failed" | null>(null);
+  const timeoutRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+  }, []);
+
+  async function copyHash() {
+    try {
+      await navigator.clipboard.writeText(sha256);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+    timeoutRef.current = window.setTimeout(() => setCopyState(null), 1800);
+  }
+
+  const statusText = copyState === "copied"
+    ? t.download.copied
+    : copyState === "failed"
+      ? t.accessibility.copyFailed
+      : "";
+
   return (
-    <div className="flex items-center gap-3 px-4 py-3.5">
-      <span className="w-[110px] shrink-0 text-[14px] font-semibold text-ink">{label}</span>
-      <div className="flex min-w-0 flex-1 items-center justify-end gap-3">{children}</div>
+    <div className={`download-artifact${recommended ? " is-recommended" : ""}`}>
+      <div className="artifact-main">
+        <div className="artifact-heading">
+          <div>
+            <p className="artifact-label">{label}</p>
+            {recommended ? <span className="recommended-badge">{t.download.recommended}</span> : null}
+          </div>
+          <a
+            className={`button ${recommended ? "button-primary" : "button-secondary"} artifact-download`}
+            href={href}
+            aria-label={`${t.download.downloadLabel}: ${label}`}
+          >
+            <Download size={16} aria-hidden="true" />
+            <span>{t.download.downloadLabel}</span>
+          </a>
+        </div>
+        <p className="artifact-filename" title={fileName}>{fileName}</p>
+        <p className="artifact-size">{size}</p>
+      </div>
+      <div className="artifact-checksum">
+        <div className="checksum-heading">
+          <span>{t.download.checksumLabel}</span>
+          <button type="button" className="copy-hash" onClick={copyHash} aria-label={`${t.download.copyHash}: ${label}`}>
+            {copyState === "copied" ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+            <span>{copyState === "copied" ? t.download.copied : t.download.copyHash}</span>
+          </button>
+        </div>
+        <code className="checksum-value">{sha256}</code>
+        <span className="sr-only" aria-live="polite">{statusText}</span>
+      </div>
     </div>
   );
 }
 
 export function DownloadBox({ t }: DownloadBoxProps) {
-  const [os, setOs] = useState<"windows" | "linux">(() =>
-    typeof navigator !== "undefined" && /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)
-      ? "linux"
-      : "windows"
-  );
-  const [copied, setCopied] = useState(false);
-  const sha = os === "linux" ? INSTALLER_INFO.appImageSha256 : INSTALLER_INFO.exeSha256;
-  const timer = useRef<number | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timer.current !== null) window.clearTimeout(timer.current);
-    };
-  }, []);
-
-  async function copyHash() {
-    try {
-      await navigator.clipboard.writeText(sha);
-      setCopied(true);
-      if (timer.current !== null) window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 1500);
-    } catch {
-      // Clipboard blocked: nothing to show
-    }
-  }
-
-  const iconButton =
-    "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-btn transition-colors";
-
   return (
-    <section className="pt-2">
-      <div className="rounded-card border border-line bg-panel">
-        <div role="tablist" aria-label={t.download.osLabel} className="flex items-center gap-1.5 px-4 pt-4">
-          {(["windows", "linux"] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={os === id}
-              onClick={() => setOs(id)}
-              className={`inline-flex min-h-[30px] items-center rounded-chip px-3 text-[12.5px] font-medium transition-colors ${
-                os === id ? "bg-panel-2 text-ink" : "text-muted hover:text-ink"
-              }`}
-            >
-              {t.download.tabs[id]}
-            </button>
-          ))}
-        </div>
-
-        <div role="tabpanel" className="mt-3 divide-y divide-line border-t border-line">
-          {os === "windows" ? (
-            <>
-              <Row label={t.download.rows.installer}>
-                <span className="truncate font-mono text-[12px] text-muted">
-                  {INSTALLER_INFO.exeName} · {INSTALLER_INFO.exeSize}
-                </span>
-                <a
-                  href="/download/windows"
-                  aria-label={`${t.download.downloadLabel}: ${t.download.rows.installer}`}
-                  className={`${iconButton} bg-ink text-bg hover:bg-white`}
-                >
-                  <Download size={16} aria-hidden="true" />
-                </a>
-              </Row>
-
-              <Row label={t.download.rows.msi}>
-                <span className="truncate font-mono text-[12px] text-muted">
-                  {INSTALLER_INFO.msiName} · {INSTALLER_INFO.msiSize}
-                </span>
-                <a
-                  href="/download/msi"
-                  aria-label={`${t.download.downloadLabel}: ${t.download.rows.msi}`}
-                  className={`${iconButton} border border-line-strong text-muted hover:border-accent hover:text-ink`}
-                >
-                  <Download size={16} aria-hidden="true" />
-                </a>
-              </Row>
-            </>
-          ) : (
-            <Row label={t.download.rows.appImage}>
-              <span className="truncate font-mono text-[12px] text-muted">
-                {INSTALLER_INFO.appImageName} · {INSTALLER_INFO.appImageSize}
-              </span>
-              <a
-                href="/download/linux"
-                aria-label={`${t.download.downloadLabel}: ${t.download.rows.appImage}`}
-                className={`${iconButton} bg-ink text-bg hover:bg-white`}
-              >
-                <Download size={16} aria-hidden="true" />
-              </a>
-            </Row>
-          )}
-
-          <Row label={t.download.rows.checksum}>
-            <span className="truncate font-mono text-[12px] text-muted" title={sha}>
-              {sha}
-            </span>
-            <button
-              type="button"
-              onClick={copyHash}
-              aria-label={t.download.copyHash}
-              className={`${iconButton} border border-line-strong text-muted hover:border-accent hover:text-ink`}
-            >
-              {copied ? (
-                <Check size={16} aria-hidden="true" className="text-accent" />
-              ) : (
-                <CopyIcon size={16} aria-hidden="true" />
-              )}
-            </button>
-            <span aria-live="polite" className="sr-only">
-              {copied ? t.download.copied : ""}
-            </span>
-          </Row>
-        </div>
+    <section id="descargar" className="download-section" aria-labelledby="download-title">
+      <div className="section-heading" data-reveal>
+        <p className="eyebrow">{t.download.eyebrow}</p>
+        <h2 id="download-title">{t.download.title}</h2>
+        <p>{t.download.subtitle}</p>
       </div>
 
-      <p className="mt-3 px-1 text-[12.5px] leading-[1.6] text-muted">
-        {os === "linux" ? t.download.linuxBody : t.download.smartscreenBody}
-      </p>
+      <div className="download-grid">
+        <article className="download-card" data-reveal>
+          <div className="download-card-heading">
+            <div className="platform-icon windows-icon" aria-hidden="true"><Monitor size={21} /></div>
+            <h3>{t.download.windowsTitle}</h3>
+          </div>
+          <DownloadArtifact
+            label={t.download.installer}
+            fileName={INSTALLER_INFO.exeName}
+            size={INSTALLER_INFO.exeSize}
+            sha256={INSTALLER_INFO.exeSha256}
+            href="/download/windows"
+            recommended
+            t={t}
+          />
+          <DownloadArtifact
+            label={t.download.msi}
+            fileName={INSTALLER_INFO.msiName}
+            size={INSTALLER_INFO.msiSize}
+            sha256={INSTALLER_INFO.msiSha256}
+            href="/download/msi"
+            t={t}
+          />
+          <p className="platform-note">
+            <ShieldCheck size={16} aria-hidden="true" />
+            <span>{t.download.windowsNote}</span>
+          </p>
+        </article>
+
+        <article className="download-card linux-download-card" data-reveal>
+          <div className="download-card-heading">
+            <div className="platform-icon linux-icon" aria-hidden="true"><TerminalSquare size={21} /></div>
+            <h3>{t.download.linuxTitle}</h3>
+          </div>
+          <DownloadArtifact
+            label={t.download.appImage}
+            fileName={INSTALLER_INFO.appImageName}
+            size={INSTALLER_INFO.appImageSize}
+            sha256={INSTALLER_INFO.appImageSha256}
+            href="/download/linux"
+            recommended
+            t={t}
+          />
+          <p className="platform-note">
+            <ShieldCheck size={16} aria-hidden="true" />
+            <span>{t.download.linuxNote}</span>
+          </p>
+        </article>
+      </div>
     </section>
   );
 }

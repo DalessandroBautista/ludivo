@@ -1,36 +1,39 @@
-import { INSTALLER_INFO, type Copy } from "../i18n";
+import { Github } from "lucide-react";
+import { INSTALLER_INFO, type Copy, type LocaleCode } from "../i18n/index";
 import { RELEASES_URL } from "./Header";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 interface FooterProps {
   t: Copy;
+  lang: LocaleCode;
+  onLangChange: (locale: LocaleCode) => void;
 }
 
-export function Footer({ t }: FooterProps) {
+export function Footer({ t, lang, onLangChange }: FooterProps) {
   return (
-    <footer className="mx-auto w-full max-w-[720px] px-5 pb-12 pt-16 text-center">
-      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[12.5px] text-muted">
-        <a
-          href={RELEASES_URL}
-          className="inline-flex min-h-[36px] items-center transition-colors hover:text-ink"
-        >
-          {t.links.news}
-        </a>
-        <a
-          href={INSTALLER_INFO.githubRepoUrl}
-          className="inline-flex min-h-[36px] items-center transition-colors hover:text-ink"
-        >
-          {t.links.github}
-        </a>
-        <a
-          href="/download/windows"
-          className="inline-flex min-h-[36px] items-center transition-colors hover:text-ink"
-        >
-          {t.links.download}
-        </a>
+    <footer className="site-footer">
+      <div className="footer-main">
+        <div className="footer-brand">
+          <a className="brand-link" href="#top" aria-label={t.navigation.home}>
+            <img src="/ludivo-logo.svg" alt="" width="28" height="28" loading="lazy" />
+            <span>Ludivo</span>
+          </a>
+          <p>{t.footer.tagline}</p>
+          <p className="footer-privacy">{t.footer.privacy}</p>
+        </div>
+        <nav className="footer-links" aria-label={t.footer.navigationLabel}>
+          <a href={RELEASES_URL} target="_blank" rel="noreferrer">{t.links.news}</a>
+          <a href={INSTALLER_INFO.githubRepoUrl} target="_blank" rel="noreferrer">
+            <Github size={16} aria-hidden="true" />
+            {t.links.github}
+          </a>
+          <a href="#descargar">{t.links.download}</a>
+        </nav>
       </div>
-      <p className="mt-3 text-[12.5px] leading-relaxed text-muted">{t.footer.tagline}</p>
-      <p className="mt-1 text-[12.5px] leading-relaxed text-muted">{t.footer.privacy}</p>
-      <p className="mt-4 text-[12.5px] text-muted/80">© 2026 Ludivo</p>
+      <div className="footer-bottom">
+        <span>{t.footer.copyright}</span>
+        <LanguageSwitcher label={t.navigation.chooseLanguage} lang={lang} onChange={onLangChange} />
+      </div>
     </footer>
   );
 }

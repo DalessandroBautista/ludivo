@@ -1,18 +1,37 @@
-import type { Copy } from "../i18n";
+import type { Copy } from "../i18n/index";
 
 interface StoresProps {
   t: Copy;
 }
 
 export function Stores({ t }: StoresProps) {
+  const names = [
+    "Steam",
+    "Epic Games",
+    "GOG Galaxy",
+    "Xbox / Game Pass",
+    "EA app / EA Play",
+    "Ubisoft Connect",
+    "Battle.net",
+    "Riot Games",
+    "Lutris",
+    t.stores.customFolders
+  ];
+
   return (
-    <section className="mt-16 text-center">
-      <h2 className="text-[13px] font-medium uppercase tracking-[.08em] text-muted">
-        {t.stores.eyebrow}
-      </h2>
-      <p className="mx-auto mt-3 max-w-[600px] font-mono text-[12.5px] leading-[1.9] text-muted">
-        {t.stores.items.map((store) => store.name).join(" · ")}
-      </p>
+    <section id="tiendas" className="stores-section" aria-label={t.stores.eyebrow}>
+      <p className="eyebrow stores-eyebrow">{t.stores.eyebrow}</p>
+      <div className="store-marquee" aria-label={names.join(", ")}>
+        <div className="store-track">
+          {[0, 1].map((copy) => (
+            <div className="store-run" key={copy} aria-hidden={copy === 1}>
+              {names.map((name, index) => (
+                <span className="store-wordmark" key={`${copy}-${index}`}>{name}</span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
