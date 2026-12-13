@@ -20,5 +20,15 @@
       "destination": "https://github.com/DalessandroBautista/ludivo/releases/latest/download/Ludivo-setup.msi",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/(es|en|pt|fr|de)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/(es|en|pt|fr|de)/(.*)",
+      "destination": "/index.html"
+    }
   ]
 }
