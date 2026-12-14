@@ -36,6 +36,13 @@ const RELEASES_URL =
 
 const STABLE_NAMES = new Set(["ludivo-setup.exe", "ludivo-setup.msi", "ludivo.appimage"]);
 
+// Descargas hechas al verificar cada publicación (curl a /download): no son de usuarios.
+const TEST_DOWNLOADS: Record<string, Partial<Record<Os, number>>> = {
+  "v0.4.3": { windows: 1 },
+  "v0.4.4": { windows: 1 },
+  "v0.4.5": { windows: 1, msi: 1, linux: 1 }
+};
+
 const empty = (): Counts => ({ windows: 0, msi: 0, linux: 0, total: 0 });
 
 function osOf(name: string): Os | null {
@@ -74,6 +81,7 @@ export async function GET(): Promise<Response> {
     const web = empty();
     const github = empty();
     let opens = 0;
+    let testExcluded = 0;
 
     for (const release of data as Release[]) {
       if (!release || release.draft) continue;
@@ -95,6 +103,13 @@ export async function GET(): Promise<Response> {
         if (!os) continue;
         add(STABLE_NAMES.has(name) ? row.web : row.github, os, n);
       }
+      const tests = TEST_DOWNLOADS[release.tag_name] ?? {};
+      for (const os of ["windows", "msi", "linux"] as const) {
+        const skip = Math.min(tests[os] ?? 0, row.web[os]);
+        row.web[os] -= skip;
+        row.web.total -= skip;
+        testExcluded += skip;
+      }
       for (const os of ["windows", "msi", "linux"] as const) {
         add(web, os, row.web[os]);
         add(github, os, row.github[os]);
@@ -104,7 +119,7 @@ export async function GET(): Promise<Response> {
     }
 
     return json(
-      { web, github, opens, versions, updatedAt: new Date().toISOString() },
+      { web, github, opens, testExcluded, versions, updatedAt: new Date().toISOString() },
       200,
       "public, s-maxage=300, stale-while-revalidate=900"
     );

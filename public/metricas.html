@@ -45,7 +45,7 @@
           <h3>Descargas desde la web</h3>
           <div class="big" id="web-total">–</div>
           <div class="split"><span>Windows <b id="web-windows">–</b></span><span>MSI <b id="web-msi">–</b></span><span>Linux <b id="web-linux">–</b></span></div>
-          <p class="note">Botones de ludivo.vercel.app y enlaces /download.</p>
+          <p class="note">Botones de ludivo.vercel.app y enlaces /download<span id="web-tests"></span>.</p>
         </section>
         <section class="card">
           <h3>Actualizaciones y descargas desde GitHub</h3>
@@ -92,6 +92,7 @@
         .then((d) => {
           for (const k of ["total", "windows", "msi", "linux"]) { set("web-" + k, d.web[k]); set("gh-" + k, d.github[k]); }
           set("opens", d.opens);
+          if (d.testExcluded) document.getElementById("web-tests").textContent = ", sin contar " + d.testExcluded + " descargas de prueba al publicar";
           document.getElementById("updated").textContent = "Datos de GitHub al " + dtf.format(new Date(d.updatedAt)) + " (se refrescan cada 5 minutos).";
           const tbody = document.getElementById("rows");
           for (const v of d.versions) {
