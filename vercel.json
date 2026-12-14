@@ -23,6 +23,10 @@
   ],
   "rewrites": [
     {
+      "source": "/metricas",
+      "destination": "/metricas.html"
+    },
+    {
       "source": "/(es|en|pt|fr|de)",
       "destination": "/index.html"
     },
