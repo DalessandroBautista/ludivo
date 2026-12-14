@@ -1,15 +1,15 @@
 export const INSTALLER_INFO = {
-  version: "v0.4.3",
-  exeName: "Ludivo_0.4.3_x64-setup.exe",
+  version: "v0.4.4",
+  exeName: "Ludivo_0.4.4_x64-setup.exe",
   exeSize: "4.92 MiB",
-  exeSha256: "9dce3a35d6ffa56003a90ff65b47cacef9e76deb4443c65bdb77770ee0585cbf",
-  msiName: "Ludivo_0.4.3_x64_en-US.msi",
+  exeSha256: "7bea4e949c4f3b8397ff8f4d1f75315f233a7e73002dba13b74c64eeaa0ad36e",
+  msiName: "Ludivo_0.4.4_x64_en-US.msi",
   msiSize: "7.00 MiB",
-  msiSha256: "363a1182957014332e157ce011d1bc79a303fd1f0bf33ac84eea5cf34cf92df8",
-  appImageName: "Ludivo_0.4.3_amd64.AppImage",
+  msiSha256: "3ea9d0a22eff2d4704afdcfe13c2332b68b18afaffba64910d2da39ee5c8c577",
+  appImageName: "Ludivo_0.4.4_amd64.AppImage",
   appImageSize: "82.1 MiB",
-  appImageSha256: "84e1a922040db2790347efa0f67bc1ad6e23376a21c78628141e7f71de61e6ce",
+  appImageSha256: "d09f1bd55595e88221a01a01d57255a3317440cf0afc7d799fc516e82de8635c",
   githubRepoUrl: "https://github.com/DalessandroBautista/ludivo",
-  githubReleasesUrl: "https://github.com/DalessandroBautista/ludivo/releases/tag/v0.4.3",
+  githubReleasesUrl: "https://github.com/DalessandroBautista/ludivo/releases/tag/v0.4.4",
   allReleasesUrl: "https://github.com/DalessandroBautista/ludivo/releases"
 } as const;
