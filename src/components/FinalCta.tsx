@@ -5,13 +5,13 @@ import { Reveal } from "./Reveal";
 
 interface FinalCtaProps {
   t: Copy;
-  os: TargetOS;
+  os: TargetOS | null;
 }
 
 export function FinalCta({ t, os }: FinalCtaProps) {
   const isLinux = os === "linux";
-  const downloadHref = isLinux ? "/download/linux" : "/download/windows";
-  const ctaLabel = isLinux ? t.finalCta.ctaLinux : t.finalCta.ctaWindows;
+  const downloadHref = os ? `/download/${os}` : "#descargar";
+  const ctaLabel = os ? isLinux ? t.finalCta.ctaLinux : t.finalCta.ctaWindows : t.nav.download;
 
   return (
     <section className="border-t border-line/60 py-20 sm:py-24">
@@ -20,7 +20,7 @@ export function FinalCta({ t, os }: FinalCtaProps) {
           <div className="relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-12 sm:px-12 sm:py-16">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(168,188,255,0.16)_0%,transparent_70%)] blur-xl"
+              className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(212,255,105,0.12)_0%,transparent_70%)] blur-xl"
             />
             <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-[660px]">
@@ -35,7 +35,7 @@ export function FinalCta({ t, os }: FinalCtaProps) {
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={downloadHref}
-                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-ink px-6 py-3 text-[15px] font-semibold text-bg transition-colors hover:bg-white"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-accent px-6 py-3 text-[15px] font-bold text-[#151712] transition-colors hover:bg-[#e1ff9a]"
                 >
                   <Download size={17} aria-hidden="true" />
                   <span>{ctaLabel}</span>

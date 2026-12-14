@@ -23,13 +23,20 @@ export const ptBR: Copy = {
     skipToContent: "Ir para o conteúdo principal"
   },
   hero: {
-    titleLine1: "Sua biblioteca de PC,",
-    titleLine2: "tudo em um só lugar.",
+    eyebrow: "Sua biblioteca, em jogo",
+    titleLine1: "Sua",
+    titleAccent: "biblioteca",
+    titleLine2: "de jogos para PC, tudo em um só lugar.",
     subtitle:
-      "Reúna o que você tem na Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot e nas suas próprias pastas. Mostra o que está instalado e por que ele sabe disso, sem contas nem telemetria.",
+      "Encontre o que jogar, filtre por cooperativo e abra cada jogo pelo launcher original.",
     ctaWindows: "Baixar para Windows",
     ctaLinux: "Baixar para Linux",
     ctaVideo: "Ver o vídeo",
+    ctaExplore: "Explorar o app",
+    ctaManual: "Ver downloads",
+    storesLabel: "Steam, Epic Games, Xbox e EA",
+    screenshotNote: "Todas as suas lojas · Uma biblioteca",
+    noAccountLabel: "sem conta",
     freeLabel: "Grátis",
     screenshotAlt: "Tela inicial do Ludivo mostrando jogos recentes e a biblioteca completa",
     stickers: {
@@ -52,6 +59,11 @@ export const ptBR: Copy = {
       { name: "Lutris" },
       { name: "Pastas próprias" }
     ]
+  },
+  explore: {
+    eyebrow: "Um app que você já conhece",
+    title: "Sua biblioteca ganha forma.",
+    subtitle: "Escolha uma vista e descubra o que você pode fazer com seus jogos em um só lugar."
   },
   stats: {
     downloads: "downloads",

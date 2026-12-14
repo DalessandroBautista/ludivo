@@ -23,13 +23,20 @@ export const en: Copy = {
     skipToContent: "Skip to main content"
   },
   hero: {
-    titleLine1: "Your PC game library,",
+    eyebrow: "Your library, in play",
+    titleLine1: "Your PC game",
+    titleAccent: "library,",
     titleLine2: "all in one place.",
     subtitle:
-      "Brings together Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot and your own folders. Shows what is installed and why it knows, with no account or telemetry.",
+      "Find something to play, filter for co-op, and launch every game from its original launcher.",
     ctaWindows: "Download for Windows",
     ctaLinux: "Download for Linux",
     ctaVideo: "Watch the video",
+    ctaExplore: "Explore the app",
+    ctaManual: "View downloads",
+    storesLabel: "Steam, Epic Games, Xbox and EA",
+    screenshotNote: "All your stores · One library",
+    noAccountLabel: "no account",
     freeLabel: "Free",
     screenshotAlt: "Ludivo home screen showing recent games and full library grid",
     stickers: {
@@ -52,6 +59,11 @@ export const en: Copy = {
       { name: "Lutris" },
       { name: "Custom folders" }
     ]
+  },
+  explore: {
+    eyebrow: "An app that feels familiar",
+    title: "Your library takes shape.",
+    subtitle: "Pick a view to see what you can do with all your games in one place."
   },
   stats: {
     downloads: "downloads",

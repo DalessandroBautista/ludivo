@@ -15,13 +15,13 @@ interface BentoGridProps {
 }
 
 const CARD_LAYOUT = [
-  { key: "rust", span: "lg:col-span-7", icon: Cpu, accent: "bg-[#2f4a3f]/35 border-[#456d5c]/50" },
+  { key: "rust", span: "lg:col-span-7", icon: Cpu, accent: "bg-surface border-line" },
   { key: "privacy", span: "lg:col-span-5", icon: Lock, accent: "bg-surface border-line" },
   { key: "covers", span: "lg:col-span-4", icon: ImageIcon, accent: "bg-surface border-line" },
-  { key: "launchers", span: "lg:col-span-4", icon: ExternalLink, accent: "bg-[#3b3561]/30 border-[#564f8a]/45" },
+  { key: "launchers", span: "lg:col-span-4", icon: ExternalLink, accent: "bg-surface border-line" },
   { key: "updates", span: "lg:col-span-4", icon: RefreshCw, accent: "bg-surface border-line" },
-  { key: "linux", span: "lg:col-span-6", icon: Terminal, accent: "bg-[#4a3f26]/30 border-[#6e5d38]/45" },
-  { key: "languages", span: "lg:col-span-6", icon: Globe, accent: "bg-[#5a2e3a]/30 border-[#7e4453]/45" }
+  { key: "linux", span: "lg:col-span-6", icon: Terminal, accent: "bg-surface border-line" },
+  { key: "languages", span: "lg:col-span-6", icon: Globe, accent: "bg-surface border-line" }
 ] as const;
 
 export function BentoGrid({ t }: BentoGridProps) {

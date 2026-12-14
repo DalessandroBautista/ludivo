@@ -15,7 +15,7 @@ export function Footer({ lang, onLangChange, t }: FooterProps) {
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2.5">
             <img
-              src="/ludivo-logo.svg"
+              src="/imagenes/union.svg"
               alt=""
               width={24}
               height={24}

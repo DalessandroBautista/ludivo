@@ -11,12 +11,12 @@ import {
   syncDocumentLocale,
   type Lang
 } from "./i18n";
-import { detectTargetOS } from "./utils/os";
+import { detectAvailableInstaller } from "./utils/os";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { ExploreApp } from "./components/ExploreApp";
 import { Stores } from "./components/Stores";
 import { StatsRow, type StatsData } from "./components/StatsRow";
-import { FeatureShowcase } from "./components/FeatureShowcase";
 import { LaunchVideo } from "./components/LaunchVideo";
 import { BentoGrid } from "./components/BentoGrid";
 import { DownloadSection } from "./components/DownloadSection";
@@ -27,7 +27,7 @@ import { Footer } from "./components/Footer";
 export default function App() {
   const [lang, setLang] = useState<Lang>(() => detectInitialLang());
   const [stats, setStats] = useState<StatsData | null>(null);
-  const [os] = useState(() => detectTargetOS());
+  const [recommendedOS] = useState(() => detectAvailableInstaller());
 
   const locale = getLocaleByCode(lang) ?? LOCALES[1];
   const t = useMemo(() => resolveCopy(lang), [lang]);
@@ -95,15 +95,15 @@ export default function App() {
       <Header lang={lang} onLangChange={handleLangChange} t={t} />
 
       <main id="contenido">
-        <Hero t={t} os={os} version={version} />
+        <Hero t={t} recommendedOS={recommendedOS} version={version} />
         <Stores t={t} />
+        <ExploreApp t={t} />
         <StatsRow t={t} htmlLang={locale.htmlLang} stats={stats} />
-        <FeatureShowcase t={t} />
         <LaunchVideo t={t} />
         <BentoGrid t={t} />
-        <DownloadSection t={t} os={os} version={version} />
+        <DownloadSection t={t} os={recommendedOS} version={version} />
         <Faq t={t} />
-        <FinalCta t={t} os={os} />
+        <FinalCta t={t} os={recommendedOS} />
       </main>
 
       <Footer lang={lang} onLangChange={handleLangChange} t={t} />

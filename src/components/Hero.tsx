@@ -1,138 +1,77 @@
-import type { CSSProperties } from "react";
-import { Download, Layers, Play, ShieldCheck, Users } from "lucide-react";
+import { ArrowDown, ArrowDownRight, Download } from "lucide-react";
 import { INSTALLER_INFO, type Copy } from "../i18n";
 import type { TargetOS } from "../utils/os";
 
 interface HeroProps {
   t: Copy;
-  os: TargetOS;
+  recommendedOS: TargetOS | null;
   version: string;
 }
 
-export function Hero({ t, os, version }: HeroProps) {
-  const isLinux = os === "linux";
-  const downloadHref = isLinux ? "/download/linux" : "/download/windows";
-  const ctaLabel = isLinux ? t.hero.ctaLinux : t.hero.ctaWindows;
-  const size = isLinux ? INSTALLER_INFO.appImageSize : INSTALLER_INFO.exeSize;
+export function Hero({ t, recommendedOS, version }: HeroProps) {
+  const isLinux = recommendedOS === "linux";
+  const downloadHref = recommendedOS ? `/download/${recommendedOS}` : "#descargar";
+  const ctaLabel = recommendedOS
+    ? isLinux ? t.hero.ctaLinux : t.hero.ctaWindows
+    : t.hero.ctaManual;
+  const size = recommendedOS ? isLinux ? INSTALLER_INFO.appImageSize : INSTALLER_INFO.exeSize : null;
 
   return (
-    <section className="relative overflow-x-clip pb-16 pt-8 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-10">
-      {/* Subtle warm editorial backdrop glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-10%] h-[520px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(168,188,255,0.12)_0%,rgba(90,46,58,0.10)_42%,transparent_72%)] blur-2xl"
-      />
-
-      <div className="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8">
-        <h1 className="font-display text-[clamp(44px,8vw,104px)] font-semibold leading-[0.98] tracking-[-0.03em] text-ink">
-          <span className="block">{t.hero.titleLine1}</span>
-          <span className="block text-ink/90">{t.hero.titleLine2}</span>
-        </h1>
-
-        <div className="mt-7 grid grid-cols-1 items-start gap-10 lg:mt-8 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5 lg:pt-2">
-            <p className="max-w-[460px] text-[16.5px] leading-[1.6] text-muted sm:text-[18px]">
-              {t.hero.subtitle}
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href={downloadHref}
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-ink px-5 py-3 text-[14.5px] font-semibold text-bg shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-colors hover:bg-white"
-              >
-                <Download size={17} aria-hidden="true" />
-                <span>{ctaLabel}</span>
-              </a>
-
-              <a
-                href="#video"
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 text-[14.5px] font-medium text-ink transition-colors hover:border-muted/60 hover:bg-surface-2"
-              >
-                <Play size={15} aria-hidden="true" className="text-accent" />
-                <span>{t.hero.ctaVideo}</span>
-              </a>
-            </div>
-
-            <p className="mt-4 font-mono text-[12.5px] tracking-[0.01em] text-muted">
-              {version} · {size} · {t.hero.freeLabel}
-            </p>
+    <section className="hero-section relative overflow-hidden px-5 pb-12 pt-9 sm:px-8 sm:pb-16 sm:pt-14">
+      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-9 lg:grid-cols-[0.78fr_1.22fr] lg:gap-7">
+        <div className="relative z-10 max-w-[590px]">
+          <p className="hero-eyebrow font-mono text-[11px] font-medium uppercase tracking-[0.13em]">
+            <span className="mr-2 inline-block h-2 w-2 rounded-full bg-accent align-middle" />
+            {t.hero.eyebrow} <span className="opacity-60">· {version}</span>
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2" aria-label={t.hero.storesLabel}>
+            {[
+              ["Steam", "steam"],
+              ["Epic Games", "epic"],
+              ["Xbox Game Pass", "xbox"],
+              ["EA app", "ea"]
+            ].map(([name, style]) => (
+              <span key={name} className={`platform-chip platform-chip-${style}`}>{name}</span>
+            ))}
           </div>
-
-          <div className="relative lg:col-span-7">
-            <div className="hero-window-bleed relative lg:-mt-6">
-              {/* App window frame */}
-              <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_32px_90px_rgba(0,0,0,0.68),0_0_0_1px_rgba(246,241,232,0.05)]">
-                <div className="flex h-8 items-center justify-between border-b border-line bg-surface-2/90 px-3.5">
-                  <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#3f3932]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#3f3932]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#3f3932]" />
-                  </div>
-                  <span className="font-mono text-[11px] text-muted/80">Ludivo</span>
-                  <span className="w-8" aria-hidden="true" />
-                </div>
-
-                <div className="aspect-[16/10] w-full bg-surface">
-                  <img
-                    src="/screenshots/01-home-1600.webp"
-                    srcSet="/screenshots/01-home-960.webp 960w, /screenshots/01-home-1600.webp 1600w"
-                    sizes="(min-width: 1024px) 62vw, calc(100vw - 40px)"
-                    width={1600}
-                    height={1000}
-                    alt={t.hero.screenshotAlt}
-                    loading="eager"
-                    fetchPriority="high"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-              </div>
-
-              {/* Floating rotated editorial stickers */}
-              <div
-                aria-hidden="true"
-                style={{ "--sticker-rot": "-2.5deg", "--sticker-delay": "90ms" } as CSSProperties}
-                className="sticker-card pointer-events-none absolute -left-2 top-11 hidden items-center gap-2 rounded-xl border border-[#456d5c] bg-[#1e2f28]/95 px-3.5 py-2 text-[12.5px] font-medium text-ink shadow-[0_14px_34px_rgba(0,0,0,0.5)] backdrop-blur-sm sm:inline-flex lg:-left-5"
-              >
-                <ShieldCheck size={15} className="shrink-0 text-[#7be0ad]" />
-                <span>{t.hero.stickers.evidence}</span>
-              </div>
-
-              <div
-                aria-hidden="true"
-                style={{ "--sticker-rot": "2.2deg", "--sticker-delay": "180ms" } as CSSProperties}
-                className="sticker-card pointer-events-none absolute -bottom-4 left-4 hidden items-center gap-2 rounded-xl border border-[#564f8a] bg-[#282442]/95 px-3.5 py-2 text-[12.5px] font-medium text-ink shadow-[0_14px_34px_rgba(0,0,0,0.5)] backdrop-blur-sm sm:inline-flex lg:left-8"
-              >
-                <Users size={15} className="shrink-0 text-accent" />
-                <span>{t.hero.stickers.coop}</span>
-              </div>
-
-              <div
-                aria-hidden="true"
-                style={{ "--sticker-rot": "-1.8deg", "--sticker-delay": "270ms" } as CSSProperties}
-                className="sticker-card pointer-events-none absolute bottom-10 right-4 hidden items-center gap-2 rounded-xl border border-[#7e4453] bg-[#3e2029]/95 px-3.5 py-2 text-[12.5px] font-medium text-ink shadow-[0_14px_34px_rgba(0,0,0,0.5)] backdrop-blur-sm sm:inline-flex lg:right-[18%]"
-              >
-                <Layers size={15} className="shrink-0 text-[#f3b6c4]" />
-                <span>{t.hero.stickers.gamepass}</span>
-              </div>
-            </div>
-
-            {/* Mobile compact sticker pills (flow inside container, zero overflow) */}
-            <div aria-hidden="true" className="mt-4 flex flex-wrap gap-2 sm:hidden">
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#456d5c] bg-[#1e2f28] px-2.5 py-1 text-[11.5px] text-ink">
-                <ShieldCheck size={13} className="text-[#7be0ad]" />
-                {t.hero.stickers.evidence}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#564f8a] bg-[#282442] px-2.5 py-1 text-[11.5px] text-ink">
-                <Users size={13} className="text-accent" />
-                {t.hero.stickers.coop}
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#7e4453] bg-[#3e2029] px-2.5 py-1 text-[11.5px] text-ink">
-                <Layers size={13} className="text-[#f3b6c4]" />
-                {t.hero.stickers.gamepass}
-              </span>
-            </div>
+          <h1 className="hero-title mt-5 text-[clamp(42px,6vw,76px)] font-bold leading-[0.97] tracking-[-0.075em] text-ink">
+            <span className="block">{t.hero.titleLine1} <span className="text-accent">{t.hero.titleAccent}</span></span>
+            <span className="block text-accent">{t.hero.titleLine2}</span>
+          </h1>
+          <p className="mt-5 max-w-[465px] text-[16px] leading-[1.65] text-muted sm:text-[17px]">
+            {t.hero.subtitle}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <a href={downloadHref} className="hero-download inline-flex min-h-[50px] items-center gap-3 rounded-lg px-5 py-3 text-[14px] font-bold transition-transform hover:-translate-y-0.5">
+              {recommendedOS ? <Download size={17} aria-hidden="true" /> : <ArrowDown size={17} aria-hidden="true" />}
+              <span>{ctaLabel}</span>
+            </a>
+            <a href="#app" className="inline-flex min-h-[44px] items-center gap-2 text-[14px] font-medium text-ink/85 transition-colors hover:text-accent">
+              {t.hero.ctaExplore} <ArrowDownRight size={16} aria-hidden="true" />
+            </a>
           </div>
+          <p className="mt-4 font-mono text-[11px] tracking-[0.02em] text-muted">
+            {version}{size ? ` · ${size}` : ""} · {t.hero.freeLabel} · {t.hero.noAccountLabel}
+          </p>
         </div>
+
+        <a href="#app" className="hero-shot group relative block min-w-0 rounded-xl border border-line bg-surface p-1.5 shadow-[0_34px_100px_rgba(0,0,0,0.55)]" aria-label={t.hero.ctaExplore}>
+          <img
+            src="/screenshots/01-home-1600.webp"
+            srcSet="/screenshots/01-home-960.webp 960w, /screenshots/01-home-1600.webp 1600w"
+            sizes="(min-width: 1024px) 66vw, calc(100vw - 40px)"
+            width={1600}
+            height={1000}
+            alt={t.hero.screenshotAlt}
+            loading="eager"
+            fetchPriority="high"
+            className="aspect-[16/10] w-full rounded-lg object-cover object-top transition-transform duration-300 group-hover:scale-[1.005]"
+          />
+          <span className="hero-shot-note absolute bottom-3 right-3 rounded-md border border-line px-3 py-2 font-mono text-[10px] sm:bottom-5 sm:right-5 sm:px-4 sm:py-3 sm:text-[11px]">
+            <i aria-hidden="true" className="mr-2 inline-block h-2 w-2 rounded-full bg-accent" />
+            <b className="font-sans text-ink">{t.hero.screenshotNote}</b>
+          </span>
+        </a>
       </div>
     </section>
   );

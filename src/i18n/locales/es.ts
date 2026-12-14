@@ -21,13 +21,20 @@ export const es = {
     skipToContent: "Ir al contenido principal"
   },
   hero: {
-    titleLine1: "Tu biblioteca de PC,",
-    titleLine2: "en un solo lugar.",
+    eyebrow: "Tu biblioteca, en juego",
+    titleLine1: "Todas tus",
+    titleAccent: "bibliotecas",
+    titleLine2: "de juegos en un solo lugar.",
     subtitle:
-      "Junta lo que tenés en Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot y tus propias carpetas. Te muestra qué está instalado y por qué lo sabe, sin cuentas ni telemetría.",
+      "Encontrá qué jugar, filtrá por cooperativo y abrí cada juego desde su launcher original.",
     ctaWindows: "Descargar para Windows",
     ctaLinux: "Descargar para Linux",
     ctaVideo: "Ver el video",
+    ctaExplore: "Explorar la app",
+    ctaManual: "Ver descargas",
+    storesLabel: "Steam, Epic Games, Xbox y EA",
+    screenshotNote: "Todas tus tiendas · Una biblioteca",
+    noAccountLabel: "sin cuenta",
     freeLabel: "Gratis",
     screenshotAlt: "Pantalla de inicio de Ludivo mostrando juegos recientes y biblioteca completa",
     stickers: {
@@ -50,6 +57,11 @@ export const es = {
       { name: "Lutris" },
       { name: "Carpetas propias" }
     ]
+  },
+  explore: {
+    eyebrow: "Una app que ya conocés",
+    title: "Tu biblioteca toma forma.",
+    subtitle: "Elegí una vista y descubrí lo que podés hacer con todo en un solo lugar."
   },
   stats: {
     downloads: "descargas",

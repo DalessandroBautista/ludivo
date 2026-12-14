@@ -64,7 +64,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
       <div className="mx-auto flex h-[68px] w-full max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
         <a href="#top" className="flex shrink-0 items-center gap-2.5 rounded-lg py-1">
           <img
-            src="/ludivo-logo.svg"
+            src="/imagenes/union.svg"
             alt=""
             width={28}
             height={28}
@@ -100,7 +100,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
 
           <a
             href="#descargar"
-            className="inline-flex h-[38px] items-center rounded-lg bg-ink px-4 text-[13.5px] font-semibold text-bg transition-colors hover:bg-white"
+            className="inline-flex h-[40px] items-center rounded-lg bg-accent px-4 text-[13.5px] font-bold text-[#151712] transition-colors hover:bg-[#e1ff9a]"
           >
             {t.nav.download}
           </a>
@@ -182,7 +182,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
             <a
               href="#descargar"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-[44px] flex-1 items-center justify-center rounded-lg bg-ink px-4 text-[14px] font-semibold text-bg transition-colors hover:bg-white"
+              className="inline-flex h-[44px] flex-1 items-center justify-center rounded-lg bg-accent px-4 text-[14px] font-bold text-[#151712] transition-colors hover:bg-[#e1ff9a]"
             >
               {t.nav.download}
             </a>

@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 
 interface DownloadSectionProps {
   t: Copy;
-  os: TargetOS;
+  os: TargetOS | null;
   version: string;
 }
 
@@ -36,7 +36,7 @@ export function DownloadSection({ t, os, version }: DownloadSectionProps) {
   return (
     <section
       id="descargar"
-      className="scroll-mt-20 border-t border-line/60 py-20 sm:py-24 lg:py-32"
+      className="download-section scroll-mt-20 border-t border-line/60 py-20 sm:py-24 lg:py-32"
     >
       <div className="mx-auto w-full max-w-[1240px] px-5 sm:px-8">
         <Reveal>

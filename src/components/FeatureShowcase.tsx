@@ -17,26 +17,26 @@ interface FeatureBlockConfig {
 const BLOCKS: FeatureBlockConfig[] = [
   {
     key: "evidence",
-    bgColor: "#2f4a3f",
+    bgColor: "#191b23",
     basePath: "/screenshots/03-game-detail",
     imageSide: "right"
   },
   {
     key: "filters",
-    bgColor: "#3b3561",
+    bgColor: "#20232a",
     basePath: "/screenshots/02-library-filters",
     imageSide: "left"
   },
   {
     key: "subscriptions",
     id: "suscripciones",
-    bgColor: "#5a2e3a",
+    bgColor: "#191b23",
     basePath: "/screenshots/05-subscriptions",
     imageSide: "right"
   },
   {
     key: "duplicates",
-    bgColor: "#4a3f26",
+    bgColor: "#20232a",
     basePath: "/screenshots/04-duplicates",
     imageSide: "left"
   }
@@ -97,7 +97,7 @@ export function FeatureShowcase({ t }: FeatureShowcaseProps) {
                 >
                   <div
                     style={{ backgroundColor: block.bgColor }}
-                    className="rounded-3xl p-4 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:p-7 lg:p-9"
+                    className="rounded-xl border border-accent/10 p-3 shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:p-5 lg:p-7"
                   >
                     <div className="overflow-hidden rounded-xl border border-white/15 bg-bg shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
                       <div className="aspect-[16/10] w-full">

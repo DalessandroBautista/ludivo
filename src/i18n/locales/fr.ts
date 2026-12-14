@@ -23,13 +23,20 @@ export const fr: Copy = {
     skipToContent: "Aller au contenu principal"
   },
   hero: {
-    titleLine1: "Votre bibliothèque PC,",
-    titleLine2: "au même endroit.",
+    eyebrow: "Votre bibliothèque, en jeu",
+    titleLine1: "Votre",
+    titleAccent: "bibliothèque",
+    titleLine2: "de jeux PC, au même endroit.",
     subtitle:
-      "Rassemblez ce que vous possédez sur Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot et dans vos propres dossiers. Ludivo vous montre ce qui est installé et pourquoi il le sait, sans compte ni télémétrie.",
+      "Trouvez quoi jouer, filtrez les jeux coop et lancez-les depuis leur launcher d'origine.",
     ctaWindows: "Télécharger pour Windows",
     ctaLinux: "Télécharger pour Linux",
     ctaVideo: "Voir la vidéo",
+    ctaExplore: "Explorer l'application",
+    ctaManual: "Voir les téléchargements",
+    storesLabel: "Steam, Epic Games, Xbox et EA",
+    screenshotNote: "Toutes vos boutiques · Une bibliothèque",
+    noAccountLabel: "sans compte",
     freeLabel: "Gratuit",
     screenshotAlt: "Écran d'accueil de Ludivo montrant les jeux récents et toute la bibliothèque",
     stickers: {
@@ -52,6 +59,11 @@ export const fr: Copy = {
       { name: "Lutris" },
       { name: "Dossiers personnels" }
     ]
+  },
+  explore: {
+    eyebrow: "Une app familière",
+    title: "Votre bibliothèque prend forme.",
+    subtitle: "Choisissez une vue et découvrez ce que vous pouvez faire avec tous vos jeux au même endroit."
   },
   stats: {
     downloads: "téléchargements",
