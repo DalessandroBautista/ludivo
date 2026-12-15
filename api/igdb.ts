@@ -126,6 +126,14 @@ async function findByTitle(clientId: string, bearer: string, title: string): Pro
 const round = (value?: number) => (typeof value === "number" ? Math.round(value * 10) / 10 : null);
 const hours = (secs?: number) => (secs ? Math.round((secs / 3600) * 10) / 10 : null);
 
+/** Juegos sin final (Fortnite...) traen duraciones sin sentido: mejor no mostrarlas. */
+function plausible(ttb?: TimeToBeat): TimeToBeat | undefined {
+  if (!ttb) return undefined;
+  const values = [ttb.hastily, ttb.normally, ttb.completely].filter((v): v is number => typeof v === "number" && v > 0);
+  const ordered = values.every((v, i) => i === 0 || v >= values[i - 1]);
+  return ordered && values.every((v) => v <= 500 * 3600) ? ttb : undefined;
+}
+
 export async function GET(request: Request): Promise<Response> {
   const clientId = process.env.TWITCH_CLIENT_ID;
   const secret = process.env.TWITCH_CLIENT_SECRET;
@@ -144,12 +152,13 @@ export async function GET(request: Request): Promise<Response> {
       (title.trim() ? await findByTitle(clientId, bearer, title) : null);
     if (!game) return json({ found: false }, 200, 24 * 3600);
 
-    const [ttb] = await query<TimeToBeat>(
+    const [rawTtb] = await query<TimeToBeat>(
       clientId,
       bearer,
       "game_time_to_beats",
       `fields hastily,normally,completely; where game_id = ${game.id}; limit 1;`
     ).catch(() => [] as TimeToBeat[]);
+    const ttb = plausible(rawTtb);
 
     return json(
       {
