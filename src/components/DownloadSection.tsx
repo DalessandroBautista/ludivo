@@ -101,7 +101,7 @@ export function DownloadSection({ t, os, version }: DownloadSectionProps) {
 
                     <a
                       href="/download/windows"
-                      className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-lg bg-ink px-4 py-2 text-[13.5px] font-semibold text-bg transition-colors hover:bg-white"
+                      className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13.5px] font-semibold text-bg transition-colors hover:bg-white"
                     >
                       <Download size={15} aria-hidden="true" />
                       <span>{t.downloadSection.windows.downloadExe}</span>
@@ -153,7 +153,7 @@ export function DownloadSection({ t, os, version }: DownloadSectionProps) {
 
                     <a
                       href="/download/msi"
-                      className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition-colors hover:border-muted/60 hover:bg-surface-2"
+                      className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-[13.5px] font-medium text-ink transition-colors hover:border-muted/60 hover:bg-surface-2"
                     >
                       <Download size={15} aria-hidden="true" />
                       <span>{t.downloadSection.windows.downloadMsi}</span>
@@ -248,7 +248,7 @@ export function DownloadSection({ t, os, version }: DownloadSectionProps) {
 
                     <a
                       href="/download/linux"
-                      className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-lg bg-ink px-4 py-2 text-[13.5px] font-semibold text-bg transition-colors hover:bg-white"
+                      className="inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-full bg-ink px-4 py-2 text-[13.5px] font-semibold text-bg transition-colors hover:bg-white"
                     >
                       <Download size={15} aria-hidden="true" />
                       <span>{t.downloadSection.linux.downloadAppImage}</span>

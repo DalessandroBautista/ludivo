@@ -40,6 +40,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
   }, [mobileOpen]);
 
   const navLinks = [
+    { href: "#play", label: t.nav.play },
     { href: "#funciones", label: t.nav.features },
     { href: "#suscripciones", label: t.nav.subscriptions },
     { href: "#descargar", label: t.nav.download },
@@ -75,12 +76,12 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
           </span>
         </a>
 
-        <nav aria-label={t.nav.primaryLabel} className="hidden items-center gap-7 lg:flex">
+        <nav aria-label={t.nav.primaryLabel} className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-[14px] font-medium text-muted transition-colors hover:text-ink"
+              className="rounded-full px-3 py-1.5 text-[14px] font-medium text-muted transition-colors hover:bg-white/10 hover:text-ink"
             >
               {link.label}
             </a>
@@ -93,14 +94,14 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
           <a
             href={INSTALLER_INFO.githubRepoUrl}
             aria-label={t.nav.github}
-            className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-lg border border-line bg-surface/80 text-muted transition-colors hover:border-muted/60 hover:text-ink"
+            className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line bg-surface/80 text-muted transition-colors hover:border-muted/60 hover:text-ink"
           >
             <Github size={17} aria-hidden="true" />
           </a>
 
           <a
             href="#descargar"
-            className="inline-flex h-[40px] items-center rounded-lg bg-accent px-4 text-[13.5px] font-bold text-[#151712] transition-colors hover:bg-[#e1ff9a]"
+            className="inline-flex h-[40px] items-center rounded-full bg-accent px-5 text-[13.5px] font-bold text-[#151712] transition-colors hover:bg-[#e1ff9a]"
           >
             {t.nav.download}
           </a>
@@ -182,7 +183,7 @@ export function Header({ lang, onLangChange, t }: HeaderProps) {
             <a
               href="#descargar"
               onClick={() => setMobileOpen(false)}
-              className="inline-flex h-[44px] flex-1 items-center justify-center rounded-lg bg-accent px-4 text-[14px] font-bold text-[#151712] transition-colors hover:bg-[#e1ff9a]"
+              className="inline-flex h-[44px] flex-1 items-center justify-center rounded-full bg-accent px-4 text-[14px] font-bold text-[#151712] transition-colors hover:bg-[#e1ff9a]"
             >
               {t.nav.download}
             </a>

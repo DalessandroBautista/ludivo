@@ -35,14 +35,14 @@ export function FinalCta({ t, os }: FinalCtaProps) {
               <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={downloadHref}
-                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-lg bg-accent px-6 py-3 text-[15px] font-bold text-[#151712] transition-colors hover:bg-[#e1ff9a]"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-accent px-6 py-3 text-[15px] font-bold text-[#151712] transition-colors hover:bg-[#e1ff9a]"
                 >
                   <Download size={17} aria-hidden="true" />
                   <span>{ctaLabel}</span>
                 </a>
                 <a
                   href="#descargar"
-                  className="inline-flex min-h-[48px] items-center rounded-xl border border-line bg-surface-2 px-5 py-3 text-[14.5px] font-medium text-ink transition-colors hover:border-muted/60"
+                  className="inline-flex min-h-[48px] items-center rounded-full border border-line bg-surface-2 px-5 py-3 text-[14.5px] font-medium text-ink transition-colors hover:border-muted/60"
                 >
                   {t.finalCta.secondaryLink}
                 </a>

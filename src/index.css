@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
-  --font-sans: "Space Grotesk", Inter, system-ui, sans-serif;
+  --font-display: Inter, "Segoe UI", system-ui, sans-serif;
+  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, "Cascadia Code", monospace;
 
   --color-bg: #101117;
@@ -38,7 +38,6 @@
   h2,
   .font-display {
     font-family: var(--font-display);
-    font-variation-settings: "opsz" 144;
   }
 
   button,
@@ -79,34 +78,160 @@
   transform: translateY(0);
 }
 
-/* Ludivo visual system: tinta, lima, screenshots con marco. */
-.hero-section {
-  background: radial-gradient(ellipse at 76% 48%, rgba(212, 255, 105, 0.07), transparent 47%);
+/* Ludivo visual system: el mismo lenguaje que Ludivo Play. Fondo de portada
+   difuso, píldoras blancas para lo elegido, lima para la acción principal. */
+.hero-section { background: #080b12; isolation: isolate; }
+.hero-glow,
+.play-band__glow {
+  position: absolute;
+  inset: -12%;
+  z-index: -1;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(56px) saturate(1.25);
+  opacity: 0.42;
+  pointer-events: none;
 }
-
-.hero-eyebrow { color: var(--color-accent); }
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #080b12f2 0%, #080b12b0 42%, #080b1259 100%), linear-gradient(180deg, transparent 70%, #101117);
+}
 .hero-title { text-wrap: balance; }
+.play-pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.45rem 0.95rem;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 180ms ease;
+}
 .platform-chip {
   display: inline-flex;
-  min-height: 32px;
+  min-height: 30px;
   align-items: center;
-  border: 1px solid #353741;
-  border-radius: 5px;
-  padding: 5px 10px;
-  color: #f2f3ed;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  padding: 4px 12px;
+  color: #e1e6ef;
+  font-size: 12.5px;
+  font-weight: 600;
 }
-.platform-chip-xbox { color: var(--color-accent); }
-.platform-chip-ea { font-style: italic; }
 .hero-download { background: var(--color-accent); color: #151712; }
 .hero-download:hover { background: #e1ff9a; }
-.hero-shot { transition: border-color 200ms ease, transform 200ms ease; }
-.hero-shot:hover { border-color: rgba(212, 255, 105, 0.55); }
-.hero-shot-note { background: rgba(25, 27, 35, 0.94); color: #f2f3ed; }
+.hero-shot img {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 5px;
+  box-shadow: 0 40px 110px rgba(0, 0, 0, 0.6);
+  transition: transform 200ms ease;
+}
+.hero-shot:hover img { transform: translateY(-2px); }
+.hero-shot-note { background: rgba(8, 11, 18, 0.86); color: #f6f8fc; backdrop-filter: blur(6px); }
 .explore-caption { background: linear-gradient(transparent, rgba(16, 17, 23, 0.96)); }
 .explore-tab { touch-action: manipulation; }
+
+/* ---- Ludivo Play ---- */
+.play-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #080b12;
+  color: #f6f8fc;
+}
+.play-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #080b12d9, #080b1299 40%, #080b12f0);
+}
+.play-band__glow { opacity: 0.5; animation: play-fade 350ms ease-out; }
+@keyframes play-fade { from { opacity: 0; } }
+.play-tabs {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.play-tab {
+  flex: none;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  color: #dbe1eb;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease;
+  touch-action: manipulation;
+}
+.play-tab:hover { background: rgba(255, 255, 255, 0.1); }
+.play-tab[aria-selected="true"] { background: #f6f8fc; color: #0b0f17; }
+.pad-cap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.6em;
+  height: 1.7em;
+  border-radius: 0.65em 0.65em 0.3em 0.3em;
+  background: #e6edf7;
+  box-shadow: 0 2px 0 #8290a3;
+  padding: 0 0.45em;
+  color: #111925;
+  font: 700 12px/1 Inter, "Segoe UI", sans-serif;
+}
+.pad-key { display: inline-block; width: 28px; height: 28px; flex: none; }
+.play-segment {
+  display: inline-flex;
+  gap: 0.15rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.25rem;
+}
+.play-segment button {
+  min-height: 36px;
+  border-radius: 999px;
+  padding: 0.3rem 0.95rem;
+  color: #c9d0db;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.play-segment button[aria-pressed="true"] { background: #f6f8fc; color: #0b0f17; }
+.play-screen-frame {
+  overflow: hidden;
+  border-radius: 20px;
+  outline: 3px solid var(--color-accent);
+  outline-offset: 5px;
+  background: #080b12;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+}
+.play-screen-frame img { animation: play-fade 250ms ease-out; }
+.play-card {
+  width: 100%;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1.4rem;
+  transition: background-color 180ms ease;
+}
+.play-card:hover { background: rgba(255, 255, 255, 0.09); }
+.play-card__icon {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: #19210e;
+}
 
 .download-section {
   background: #d4ff69;
@@ -181,5 +306,6 @@
 }
 
 @media (max-width: 640px) {
-  .hero-title { letter-spacing: -0.065em; }
+  .hero-title { letter-spacing: -0.04em; }
+  .play-tab { font-size: 15px; padding: 0.45rem 0.9rem; }
 }

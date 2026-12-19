@@ -4,13 +4,14 @@ export const ptBR: Copy = {
   meta: {
     title: "Ludivo — Sua biblioteca de jogos para PC, em um só lugar",
     description:
-      "Biblioteca unificada de jogos para PC em Rust e Tauri 2. Reúne Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot e suas pastas. Grátis, local e sem contas.",
+      "Biblioteca unificada de jogos para PC. Reúne Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot, Amazon e suas pastas, com o Ludivo Play para jogar com controle. Grátis, local e sem contas.",
     ogTitle: "Ludivo — Sua biblioteca de jogos para PC, em um só lugar",
     ogDescription:
-      "Reúna Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot e suas pastas em um só app nativo em Rust com menos de 5 MiB."
+      "Steam, Epic, GOG, Game Pass, EA, Ubisoft, Battle.net, Riot, Amazon e suas pastas em um só app. Com o Ludivo Play, em tela cheia e com controle."
   },
   nav: {
     features: "Recursos",
+    play: "Ludivo Play",
     subscriptions: "Assinaturas",
     download: "Baixar",
     faq: "Perguntas",
@@ -23,22 +24,22 @@ export const ptBR: Copy = {
     skipToContent: "Ir para o conteúdo principal"
   },
   hero: {
-    eyebrow: "Sua biblioteca, em jogo",
-    titleLine1: "Sua",
-    titleAccent: "biblioteca",
-    titleLine2: "de jogos para PC, tudo em um só lugar.",
+    eyebrow: "Novo: Ludivo Play",
+    titleLine1: "Todos os seus",
+    titleAccent: "jogos de PC,",
+    titleLine2: "da mesa ao sofá.",
     subtitle:
-      "Encontre o que jogar, filtre por cooperativo e abra cada jogo pelo launcher original.",
+      "Steam, Epic, Game Pass, EA, Ubisoft e mais em uma só biblioteca. Com o Ludivo Play você usa tudo em tela cheia com o controle, na TV, no ROG Ally ou no Steam Deck.",
     ctaWindows: "Baixar para Windows",
     ctaLinux: "Baixar para Linux",
     ctaVideo: "Ver o vídeo",
-    ctaExplore: "Explorar o app",
+    ctaExplore: "Conheça o Ludivo Play",
     ctaManual: "Ver downloads",
-    storesLabel: "Steam, Epic Games, Xbox e EA",
-    screenshotNote: "Todas as suas lojas · Uma biblioteca",
+    storesLabel: "Funciona em",
+    screenshotNote: "Ludivo Play · Início",
     noAccountLabel: "sem conta",
     freeLabel: "Grátis",
-    screenshotAlt: "Tela inicial do Ludivo mostrando jogos recentes e a biblioteca completa",
+    screenshotAlt: "Início do Ludivo Play com Hades em destaque e os jogos recentes",
     stickers: {
       evidence: "Instalado · manifesto verificado",
       coop: "Co-op offline",
@@ -56,23 +57,78 @@ export const ptBR: Copy = {
       { name: "Ubisoft Connect" },
       { name: "Battle.net" },
       { name: "Riot Games" },
+      { name: "Amazon Games" },
       { name: "Lutris" },
       { name: "Pastas próprias" }
     ]
   },
   explore: {
-    eyebrow: "Um app que você já conhece",
+    eyebrow: "No desktop",
     title: "Sua biblioteca ganha forma.",
     subtitle: "Escolha uma vista e descubra o que você pode fazer com seus jogos em um só lugar."
   },
   stats: {
     downloads: "downloads",
-    storesValue: 10,
+    storesValue: 11,
     stores: "lojas e fontes",
     accountsValue: 0,
     accounts: "contas para criar",
-    installerValue: "< 5 MiB",
+    installerValue: "< 6 MiB",
     installer: "instalador nativo"
+  },
+  play: {
+    eyebrow: "Novo na 0.5.0",
+    title: "Ludivo Play: sua biblioteca, pronta para o controle",
+    subtitle: "Um modo em tela cheia para jogar do sofá. Abre pelo botão Play do desktop e compartilha biblioteca, favoritos e lojas.",
+    tabsLabel: "Telas do Ludivo Play",
+    tabs: {
+      home: {
+        label: "Início",
+        caption: "Continue de onde parou e encontre os jogos que você ainda não começou.",
+        alt: "Início do Ludivo Play com Continuar jogando e Ainda não jogados"
+      },
+      library: {
+        label: "Biblioteca",
+        caption: "Instalados, todos ou favoritos, com um seletor para cada loja.",
+        alt: "Biblioteca do Ludivo Play em grade de capas"
+      },
+      subscriptions: {
+        label: "Assinaturas",
+        caption: "Game Pass, EA Play e Ubisoft+ Classics. Troque o plano do Game Pass quando quiser.",
+        alt: "Catálogo do PC Game Pass no Ludivo Play"
+      },
+      search: {
+        label: "Buscar",
+        caption: "Teclado na tela com atalhos do controle para digitar rápido.",
+        alt: "Teclado na tela do Ludivo Play buscando um jogo"
+      }
+    },
+    legendLabel: "Botões do controle",
+    padLabel: "Símbolos",
+    legend: {
+      a: "Jogar",
+      x: "Opções",
+      y: "Favorito",
+      b: "Voltar"
+    },
+    features: [
+      {
+        title: "Xbox ou PlayStation",
+        text: "O direcional move o foco e LB/RB (L1/R1) trocam de seção. Você escolhe ver os botões de Xbox ou de PlayStation."
+      },
+      {
+        title: "Menu rápido enquanto joga",
+        text: "No Windows, segure Start + Select por um segundo para voltar ao Ludivo, fechar o jogo ou mudar o volume."
+      },
+      {
+        title: "Seus apps e lojas à mão",
+        text: "Abra a Steam, o Discord ou qualquer programa pelo menu, suspenda ou desligue o PC e escolha iniciar direto no Play."
+      },
+      {
+        title: "ROG Ally e Steam Deck",
+        text: "No Ally, use a versão de Windows; no Deck, o AppImage com --play. É a primeira versão para portáteis: se algo falhar, conte no GitHub."
+      }
+    ]
   },
   featureSections: {
     evidence: {
@@ -134,7 +190,7 @@ export const ptBR: Copy = {
     title: "Rápido, local e sem complicação",
     items: {
       rust: {
-        title: "Menos de 5 MiB: Rust + SQLite",
+        title: "Menos de 6 MiB: Rust + SQLite",
         description:
           "Sem Electron nem runtimes pesados. Um binário nativo em Rust + Tauri 2 com banco SQLite portátil no seu computador.",
         tag: "Rust · Tauri 2 · SQLite"
@@ -164,10 +220,10 @@ export const ptBR: Copy = {
         tag: "Auto-update · 1 clique"
       },
       linux: {
-        title: "Também no Linux",
+        title: "Linux e Steam Deck",
         description:
-          "AppImage para x86_64 que detecta suas bibliotecas da Steam e do Lutris, com atualização automática integrada.",
-        tag: "AppImage · Steam · Lutris"
+          "AppImage para x86_64 que detecta Steam e Lutris, se atualiza sozinho e no Steam Deck abre direto no Ludivo Play.",
+        tag: "AppImage · Steam Deck · Lutris"
       },
       languages: {
         title: "Em 5 idiomas",
@@ -199,7 +255,7 @@ export const ptBR: Copy = {
     },
     linux: {
       title: "Linux",
-      subtitle: "x86_64 · Steam e Lutris",
+      subtitle: "x86_64 · Steam Deck · Steam e Lutris",
       appImageLabel: "AppImage",
       recommendedTag: "Auto-atualizável",
       shaLabel: "SHA-256",
@@ -208,7 +264,7 @@ export const ptBR: Copy = {
       downloadAppImage: "Baixar AppImage",
       chmodLabel: "Execução no terminal",
       linuxBody:
-        "AppImage para x86_64, detecta Steam e Lutris. Dê permissão de execução (chmod +x) e abra; ele também se atualiza sozinho."
+        "AppImage para x86_64, detecta Steam e Lutris. Dê permissão de execução (chmod +x) e abra; ele também se atualiza sozinho. No Steam Deck, adicione-o à Steam com o parâmetro --play."
     }
   },
   faq: {
@@ -240,6 +296,10 @@ export const ptBR: Copy = {
         a: "Sim. Há um AppImage para x86_64 que detecta Steam e Lutris. Dê permissão de execução (chmod +x) e abra; ele também se atualiza sozinho."
       },
       {
+        q: "Dá para usar com controle ou em um portátil?",
+        a: "Sim. O Ludivo Play mostra sua biblioteca em tela cheia e funciona com controles de Xbox ou PlayStation. No ROG Ally e em outros portáteis com Windows, use o instalador de Windows. No Steam Deck, adicione o AppImage à Steam como jogo externo com o parâmetro --play."
+      },
+      {
         q: "Em quais idiomas está?",
         a: "O Ludivo e este site estão disponíveis em Español, English, Português (Brasil), Français e Deutsch."
       }
@@ -247,7 +307,7 @@ export const ptBR: Copy = {
   },
   finalCta: {
     title: "Toda a sua biblioteca, sob seu controle.",
-    subtitle: "Grátis, em menos de 5 MiB e pronto em segundos.",
+    subtitle: "Grátis, em menos de 6 MiB e pronto em segundos.",
     ctaWindows: "Baixar para Windows",
     ctaLinux: "Baixar para Linux",
     secondaryLink: "Ver hashes e opções"

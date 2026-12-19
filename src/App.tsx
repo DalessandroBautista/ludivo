@@ -14,6 +14,7 @@ import {
 import { detectAvailableInstaller } from "./utils/os";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { PlayShowcase } from "./components/PlayShowcase";
 import { ExploreApp } from "./components/ExploreApp";
 import { Stores } from "./components/Stores";
 import { StatsRow, type StatsData } from "./components/StatsRow";
@@ -95,9 +96,10 @@ export default function App() {
       <Header lang={lang} onLangChange={handleLangChange} t={t} />
 
       <main id="contenido">
-        <Hero t={t} recommendedOS={recommendedOS} version={version} />
+        <Hero t={t} recommendedOS={recommendedOS} version={version} shot={locale.slug} />
         <Stores t={t} />
-        <ExploreApp t={t} />
+        <PlayShowcase t={t} shot={locale.slug} />
+        <ExploreApp t={t} shot={locale.slug} />
         <StatsRow t={t} htmlLang={locale.htmlLang} stats={stats} />
         <LaunchVideo t={t} />
         <BentoGrid t={t} />

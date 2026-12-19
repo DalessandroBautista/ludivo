@@ -4,13 +4,14 @@ export const en: Copy = {
   meta: {
     title: "Ludivo — Your PC game library, all in one place",
     description:
-      "Unified PC game library built in Rust & Tauri 2. Combines Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot and local folders. Free, local, no account.",
+      "Unified PC game library. Combines Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot, Amazon and local folders, with Ludivo Play for controller gaming. Free, local, no account.",
     ogTitle: "Ludivo — Your PC game library, all in one place",
     ogDescription:
-      "Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot & local folders in one native Rust app under 5 MiB."
+      "Steam, Epic, GOG, Game Pass, EA, Ubisoft, Battle.net, Riot, Amazon & local folders in one app. With Ludivo Play, full screen and controller-ready."
   },
   nav: {
     features: "Features",
+    play: "Ludivo Play",
     subscriptions: "Subscriptions",
     download: "Download",
     faq: "FAQ",
@@ -23,22 +24,22 @@ export const en: Copy = {
     skipToContent: "Skip to main content"
   },
   hero: {
-    eyebrow: "Your library, in play",
-    titleLine1: "Your PC game",
-    titleAccent: "library,",
-    titleLine2: "all in one place.",
+    eyebrow: "New: Ludivo Play",
+    titleLine1: "All your",
+    titleAccent: "PC games,",
+    titleLine2: "from desk to couch.",
     subtitle:
-      "Find something to play, filter for co-op, and launch every game from its original launcher.",
+      "Steam, Epic, Game Pass, EA, Ubisoft and more in one library. With Ludivo Play you browse it full screen with a controller, on your TV, ROG Ally or Steam Deck.",
     ctaWindows: "Download for Windows",
     ctaLinux: "Download for Linux",
     ctaVideo: "Watch the video",
-    ctaExplore: "Explore the app",
+    ctaExplore: "Meet Ludivo Play",
     ctaManual: "View downloads",
-    storesLabel: "Steam, Epic Games, Xbox and EA",
-    screenshotNote: "All your stores · One library",
+    storesLabel: "Runs on",
+    screenshotNote: "Ludivo Play · Home",
     noAccountLabel: "no account",
     freeLabel: "Free",
-    screenshotAlt: "Ludivo home screen showing recent games and full library grid",
+    screenshotAlt: "Ludivo Play home with Hades highlighted and recent games",
     stickers: {
       evidence: "Installed · verified manifest",
       coop: "Offline co-op",
@@ -56,23 +57,78 @@ export const en: Copy = {
       { name: "Ubisoft Connect" },
       { name: "Battle.net" },
       { name: "Riot Games" },
+      { name: "Amazon Games" },
       { name: "Lutris" },
       { name: "Custom folders" }
     ]
   },
   explore: {
-    eyebrow: "An app that feels familiar",
+    eyebrow: "On the desktop",
     title: "Your library takes shape.",
     subtitle: "Pick a view to see what you can do with all your games in one place."
   },
   stats: {
     downloads: "downloads",
-    storesValue: 10,
+    storesValue: 11,
     stores: "stores & sources",
     accountsValue: 0,
     accounts: "accounts needed",
-    installerValue: "< 5 MiB",
+    installerValue: "< 6 MiB",
     installer: "native installer"
+  },
+  play: {
+    eyebrow: "New in 0.5.0",
+    title: "Ludivo Play: your library, controller-ready",
+    subtitle: "A full-screen mode for playing from the couch. Open it with the Play button on the desktop; it shares your library, favorites and stores.",
+    tabsLabel: "Ludivo Play screens",
+    tabs: {
+      home: {
+        label: "Home",
+        caption: "Pick up where you left off and find the games you haven't started yet.",
+        alt: "Ludivo Play home with Continue playing and Not started yet"
+      },
+      library: {
+        label: "Library",
+        caption: "Installed, all or favorites, with a picker for every store.",
+        alt: "Ludivo Play library as a grid of covers"
+      },
+      subscriptions: {
+        label: "Subscriptions",
+        caption: "Game Pass, EA Play and Ubisoft+ Classics. Switch your Game Pass plan any time.",
+        alt: "PC Game Pass catalog in Ludivo Play"
+      },
+      search: {
+        label: "Search",
+        caption: "An on-screen keyboard with controller shortcuts for fast typing.",
+        alt: "Ludivo Play on-screen keyboard searching for a game"
+      }
+    },
+    legendLabel: "Controller buttons",
+    padLabel: "Symbols",
+    legend: {
+      a: "Play",
+      x: "Options",
+      y: "Favorite",
+      b: "Back"
+    },
+    features: [
+      {
+        title: "Xbox or PlayStation",
+        text: "The D-pad moves focus and LB/RB (L1/R1) switch sections. Choose whether to see Xbox or PlayStation buttons."
+      },
+      {
+        title: "Quick menu while you play",
+        text: "On Windows, hold Start + Select for a second to return to Ludivo, close the game or change the volume."
+      },
+      {
+        title: "Your apps and stores at hand",
+        text: "Open Steam, Discord or any program from the menu, sleep or shut down your PC, and choose to start straight into Play."
+      },
+      {
+        title: "ROG Ally and Steam Deck",
+        text: "On the Ally, use the Windows version; on the Deck, the AppImage with --play. This is the first handheld release: if something breaks, tell us on GitHub."
+      }
+    ]
   },
   featureSections: {
     evidence: {
@@ -134,7 +190,7 @@ export const en: Copy = {
     title: "Fast, local, out of your way",
     items: {
       rust: {
-        title: "Under 5 MiB: Rust + SQLite",
+        title: "Under 6 MiB: Rust + SQLite",
         description:
           "No Electron, no heavy runtime. A fast native Rust + Tauri 2 binary with a portable local SQLite database.",
         tag: "Rust · Tauri 2 · SQLite"
@@ -164,10 +220,10 @@ export const en: Copy = {
         tag: "Auto-update · 1 click"
       },
       linux: {
-        title: "Works on Linux too",
+        title: "Linux and Steam Deck",
         description:
-          "AppImage for x86_64 that detects your Steam and Lutris libraries, with built-in self-updates.",
-        tag: "AppImage · Steam · Lutris"
+          "AppImage for x86_64 that detects Steam and Lutris, updates itself and opens straight into Ludivo Play on Steam Deck.",
+        tag: "AppImage · Steam Deck · Lutris"
       },
       languages: {
         title: "In 5 languages",
@@ -199,7 +255,7 @@ export const en: Copy = {
     },
     linux: {
       title: "Linux",
-      subtitle: "x86_64 · Steam & Lutris",
+      subtitle: "x86_64 · Steam Deck · Steam & Lutris",
       appImageLabel: "AppImage",
       recommendedTag: "Self-updating",
       shaLabel: "SHA-256",
@@ -208,7 +264,7 @@ export const en: Copy = {
       downloadAppImage: "Download AppImage",
       chmodLabel: "Run in terminal",
       linuxBody:
-        "AppImage for x86_64, detects Steam and Lutris. Make it executable (chmod +x) and run it; it updates itself too."
+        "AppImage for x86_64, detects Steam and Lutris. Make it executable (chmod +x) and run it; it updates itself too. On Steam Deck, add it to Steam with the --play launch option."
     }
   },
   faq: {
@@ -240,6 +296,10 @@ export const en: Copy = {
         a: "Yes. There is an AppImage for x86_64 that detects Steam and Lutris. Make it executable (chmod +x) and run it; it updates itself too."
       },
       {
+        q: "Can I use it with a controller or on a handheld?",
+        a: "Yes. Ludivo Play shows your library full screen and works with Xbox or PlayStation controllers. On ROG Ally and other Windows handhelds, use the Windows installer. On Steam Deck, add the AppImage to Steam as a non-Steam game with the --play launch option."
+      },
+      {
         q: "Which languages is it available in?",
         a: "Ludivo and this website are available in Español, English, Português (Brasil), Français, and Deutsch."
       }
@@ -247,7 +307,7 @@ export const en: Copy = {
   },
   finalCta: {
     title: "Your whole library, back under control.",
-    subtitle: "Free, under 5 MiB, and ready in seconds.",
+    subtitle: "Free, under 6 MiB, and ready in seconds.",
     ctaWindows: "Download for Windows",
     ctaLinux: "Download for Linux",
     secondaryLink: "View hashes & options"

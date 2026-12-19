@@ -4,13 +4,14 @@ export const de: Copy = {
   meta: {
     title: "Ludivo — Deine Spielebibliothek, alles an einem Ort",
     description:
-      "Vereinheitlichte PC-Spielebibliothek in Rust und Tauri 2. Bündelt Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot und deine Ordner. Kostenlos, lokal und ohne Konto.",
+      "Vereinheitlichte PC-Spielebibliothek. Bündelt Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot, Amazon und deine Ordner, mit Ludivo Play zum Spielen mit Controller. Kostenlos, lokal, ohne Konto.",
     ogTitle: "Ludivo — Deine Spielebibliothek, alles an einem Ort",
     ogDescription:
-      "Bündle Steam, Epic, GOG, Xbox / Game Pass, EA app, Ubisoft Connect, Battle.net, Riot und deine Ordner in einer nativen Rust-App unter 5 MiB."
+      "Steam, Epic, GOG, Game Pass, EA, Ubisoft, Battle.net, Riot, Amazon und deine Ordner in einer App. Mit Ludivo Play im Vollbild und mit Controller."
   },
   nav: {
     features: "Funktionen",
+    play: "Ludivo Play",
     subscriptions: "Abos",
     download: "Download",
     faq: "FAQ",
@@ -23,22 +24,22 @@ export const de: Copy = {
     skipToContent: "Zum Hauptinhalt springen"
   },
   hero: {
-    eyebrow: "Deine Bibliothek, im Spiel",
-    titleLine1: "Deine",
-    titleAccent: "Spielebibliothek,",
-    titleLine2: "alles an einem Ort.",
+    eyebrow: "Neu: Ludivo Play",
+    titleLine1: "Alle deine",
+    titleAccent: "PC-Spiele,",
+    titleLine2: "vom Schreibtisch aufs Sofa.",
     subtitle:
-      "Finde dein nächstes Spiel, filtere nach Koop und starte es direkt im ursprünglichen Launcher.",
+      "Steam, Epic, Game Pass, EA, Ubisoft und mehr in einer Bibliothek. Mit Ludivo Play steuerst du sie im Vollbild mit dem Controller – am Fernseher, auf dem ROG Ally oder dem Steam Deck.",
     ctaWindows: "Für Windows herunterladen",
     ctaLinux: "Für Linux herunterladen",
     ctaVideo: "Video ansehen",
-    ctaExplore: "App erkunden",
+    ctaExplore: "Ludivo Play ansehen",
     ctaManual: "Downloads ansehen",
-    storesLabel: "Steam, Epic Games, Xbox und EA",
-    screenshotNote: "Alle deine Stores · Eine Bibliothek",
+    storesLabel: "Läuft auf",
+    screenshotNote: "Ludivo Play · Start",
     noAccountLabel: "ohne Konto",
     freeLabel: "Kostenlos",
-    screenshotAlt: "Ludivo-Startbildschirm mit zuletzt gespielten Spielen und der gesamten Bibliothek",
+    screenshotAlt: "Ludivo-Play-Startseite mit Hades im Fokus und den zuletzt gespielten Spielen",
     stickers: {
       evidence: "Installiert · Manifest geprüft",
       coop: "Offline-Koop",
@@ -56,23 +57,78 @@ export const de: Copy = {
       { name: "Ubisoft Connect" },
       { name: "Battle.net" },
       { name: "Riot Games" },
+      { name: "Amazon Games" },
       { name: "Lutris" },
       { name: "Eigene Ordner" }
     ]
   },
   explore: {
-    eyebrow: "Eine vertraute App",
+    eyebrow: "Auf dem Desktop",
     title: "Deine Bibliothek nimmt Form an.",
     subtitle: "Wähle eine Ansicht und entdecke, was du mit all deinen Spielen an einem Ort machen kannst."
   },
   stats: {
     downloads: "Downloads",
-    storesValue: 10,
+    storesValue: 11,
     stores: "Stores & Quellen",
     accountsValue: 0,
     accounts: "Konten nötig",
-    installerValue: "< 5 MiB",
+    installerValue: "< 6 MiB",
     installer: "nativer Installer"
+  },
+  play: {
+    eyebrow: "Neu in 0.5.0",
+    title: "Ludivo Play: deine Bibliothek, bereit für den Controller",
+    subtitle: "Ein Vollbildmodus zum Spielen vom Sofa aus. Er startet über den Play-Button auf dem Desktop und teilt Bibliothek, Favoriten und Stores.",
+    tabsLabel: "Ansichten von Ludivo Play",
+    tabs: {
+      home: {
+        label: "Start",
+        caption: "Mach dort weiter, wo du aufgehört hast, und finde Spiele, die du noch nicht angefangen hast.",
+        alt: "Ludivo-Play-Startseite mit Weiterspielen und noch nicht gespielten Spielen"
+      },
+      library: {
+        label: "Bibliothek",
+        caption: "Installiert, alle oder Favoriten, mit einer Auswahl für jeden Store.",
+        alt: "Ludivo-Play-Bibliothek als Raster aus Covern"
+      },
+      subscriptions: {
+        label: "Abos",
+        caption: "Game Pass, EA Play und Ubisoft+ Classics. Den Game-Pass-Plan wechselst du jederzeit.",
+        alt: "PC-Game-Pass-Katalog in Ludivo Play"
+      },
+      search: {
+        label: "Suchen",
+        caption: "Bildschirmtastatur mit Controller-Kürzeln zum schnellen Tippen.",
+        alt: "Bildschirmtastatur von Ludivo Play bei der Suche nach einem Spiel"
+      }
+    },
+    legendLabel: "Controller-Tasten",
+    padLabel: "Symbole",
+    legend: {
+      a: "Spielen",
+      x: "Optionen",
+      y: "Favorit",
+      b: "Zurück"
+    },
+    features: [
+      {
+        title: "Xbox oder PlayStation",
+        text: "Das Steuerkreuz bewegt den Fokus, LB/RB (L1/R1) wechseln den Bereich. Du wählst, ob Xbox- oder PlayStation-Tasten angezeigt werden."
+      },
+      {
+        title: "Schnellmenü im Spiel",
+        text: "Unter Windows hältst du Start + Select eine Sekunde gedrückt, um zu Ludivo zurückzukehren, das Spiel zu schließen oder die Lautstärke zu ändern."
+      },
+      {
+        title: "Apps und Stores griffbereit",
+        text: "Öffne Steam, Discord oder jedes Programm aus dem Menü, schick den PC in den Ruhezustand oder fahr ihn herunter und starte direkt in Play."
+      },
+      {
+        title: "ROG Ally und Steam Deck",
+        text: "Auf dem Ally nimmst du die Windows-Version, auf dem Deck das AppImage mit --play. Es ist die erste Version für Handhelds: Wenn etwas hakt, sag uns auf GitHub Bescheid."
+      }
+    ]
   },
   featureSections: {
     evidence: {
@@ -134,7 +190,7 @@ export const de: Copy = {
     title: "Schnell, lokal und unkompliziert",
     items: {
       rust: {
-        title: "Unter 5 MiB: Rust + SQLite",
+        title: "Unter 6 MiB: Rust + SQLite",
         description:
           "Kein Electron, keine schwergewichtige Laufzeit. Ein schnelles natives Binary in Rust + Tauri 2 mit portabler SQLite-Datenbank auf deinem Rechner.",
         tag: "Rust · Tauri 2 · SQLite"
@@ -164,10 +220,10 @@ export const de: Copy = {
         tag: "Auto-Update · 1 Klick"
       },
       linux: {
-        title: "Läuft auch unter Linux",
+        title: "Linux und Steam Deck",
         description:
-          "AppImage für x86_64, das deine Steam- und Lutris-Bibliotheken erkennt, mit integrierter automatischer Aktualisierung.",
-        tag: "AppImage · Steam · Lutris"
+          "AppImage für x86_64, das Steam und Lutris erkennt, sich selbst aktualisiert und auf dem Steam Deck direkt in Ludivo Play startet.",
+        tag: "AppImage · Steam Deck · Lutris"
       },
       languages: {
         title: "In 5 Sprachen",
@@ -199,7 +255,7 @@ export const de: Copy = {
     },
     linux: {
       title: "Linux",
-      subtitle: "x86_64 · Steam & Lutris",
+      subtitle: "x86_64 · Steam Deck · Steam & Lutris",
       appImageLabel: "AppImage",
       recommendedTag: "Selbstaktualisierend",
       shaLabel: "SHA-256",
@@ -208,7 +264,7 @@ export const de: Copy = {
       downloadAppImage: "AppImage herunterladen",
       chmodLabel: "Ausführung im Terminal",
       linuxBody:
-        "AppImage für x86_64, erkennt Steam und Lutris. Mach es ausführbar (chmod +x) und öffne es; es aktualisiert sich auch selbst."
+        "AppImage für x86_64, erkennt Steam und Lutris. Mach es ausführbar (chmod +x) und starte es; es aktualisiert sich auch selbst. Auf dem Steam Deck fügst du es mit der Startoption --play zu Steam hinzu."
     }
   },
   faq: {
@@ -240,6 +296,10 @@ export const de: Copy = {
         a: "Ja. Es gibt ein AppImage für x86_64, das Steam und Lutris erkennt. Mach es ausführbar (chmod +x) und öffne es; es aktualisiert sich auch selbst."
       },
       {
+        q: "Kann ich es mit Controller oder auf einem Handheld nutzen?",
+        a: "Ja. Ludivo Play zeigt deine Bibliothek im Vollbild und lässt sich mit Xbox- oder PlayStation-Controllern bedienen. Auf dem ROG Ally und anderen Windows-Handhelds nimmst du den Windows-Installer. Auf dem Steam Deck fügst du das AppImage als Nicht-Steam-Spiel mit der Startoption --play zu Steam hinzu."
+      },
+      {
         q: "In welchen Sprachen ist es verfügbar?",
         a: "Ludivo und diese Website sind in Español, English, Português (Brasil), Français und Deutsch verfügbar."
       }
@@ -247,7 +307,7 @@ export const de: Copy = {
   },
   finalCta: {
     title: "Deine ganze Bibliothek, wieder unter deiner Kontrolle.",
-    subtitle: "Kostenlos, unter 5 MiB und in Sekunden einsatzbereit.",
+    subtitle: "Kostenlos, unter 6 MiB und in Sekunden einsatzbereit.",
     ctaWindows: "Für Windows herunterladen",
     ctaLinux: "Für Linux herunterladen",
     secondaryLink: "Hashes & Optionen ansehen"
