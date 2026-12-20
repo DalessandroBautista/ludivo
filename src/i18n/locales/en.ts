@@ -89,12 +89,12 @@ export const en: Copy = {
       },
       library: {
         label: "Library",
-        caption: "Installed, all or favorites, with a picker for every store.",
+        caption: "Installed, all or favorites, with genre filters and a picker for every store.",
         alt: "Ludivo Play library as a grid of covers"
       },
       subscriptions: {
         label: "Subscriptions",
-        caption: "Game Pass, EA Play and Ubisoft+ Classics. Switch your Game Pass plan any time.",
+        caption: "Game Pass, EA Play and Ubisoft+ Classics, with filters. Switch your Game Pass plan any time.",
         alt: "PC Game Pass catalog in Ludivo Play"
       },
       search: {

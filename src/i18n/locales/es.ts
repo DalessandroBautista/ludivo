@@ -87,12 +87,12 @@ export const es = {
       },
       library: {
         label: "Biblioteca",
-        caption: "Instalados, todos o favoritos, con un selector para cada tienda.",
+        caption: "Instalados, todos o favoritos, con filtros por género y un selector para cada tienda.",
         alt: "Biblioteca de Ludivo Play en cuadrícula de portadas"
       },
       subscriptions: {
         label: "Suscripciones",
-        caption: "Game Pass, EA Play y Ubisoft+ Classics. Cambiás de plan de Game Pass cuando quieras.",
+        caption: "Game Pass, EA Play y Ubisoft+ Classics, con filtros. Cambiás de plan de Game Pass cuando quieras.",
         alt: "Catálogo de PC Game Pass en Ludivo Play"
       },
       search: {
