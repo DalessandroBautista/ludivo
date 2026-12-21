@@ -171,7 +171,7 @@ export const fr: Copy = {
       eyebrow: "Gestion des doublons",
       title: "Zéro fusion à l'aveugle",
       description:
-        "L'identité est (fournisseur, id natif), jamais le titre seul. Regroupe les copies entre boutiques avec veto automatique des suites et vous laisse séparer ou fusionner à la main.",
+        "L'identité est (fournisseur, id natif), jamais le titre seul. Regroupe les copies entre boutiques avec veto automatique des suites et vous laisse séparer ou fusionner à la main. Les copies que vous séparez restent distinctes quand vous ajoutez une boutique.",
       bullets: [
         "Identité par (boutique, id natif), sans mélanger les suites",
         "Choisissez la copie principale en un clic",

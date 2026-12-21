@@ -171,7 +171,7 @@ export const en: Copy = {
       eyebrow: "Cross-store dedupe",
       title: "Zero blind merges",
       description:
-        "Identity keys are (provider, native_id), never fuzzy title strings. Groups cross-store copies safely with automatic sequel veto and manual merge or split overrides.",
+        "Identity keys are (provider, native_id), never fuzzy title strings. Groups cross-store copies safely with automatic sequel veto and manual merge or split overrides. Copies you split stay separate when you add another store.",
       bullets: [
         "Keyed on (provider, native_id), never merges sequels",
         "Pick the primary copy in one click",

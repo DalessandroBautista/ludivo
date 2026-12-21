@@ -171,7 +171,7 @@ export const de: Copy = {
       eyebrow: "Dubletten-Kontrolle",
       title: "Keine blinden Zusammenführungen",
       description:
-        "Die Identität ist (Anbieter, native ID), nie der lose Titel. Gruppiert Kopien über Stores hinweg mit automatischem Sequel-Veto und lässt dich manuell trennen oder zusammenführen.",
+        "Die Identität ist (Anbieter, native ID), nie der lose Titel. Gruppiert Kopien über Stores hinweg mit automatischem Sequel-Veto und lässt dich manuell trennen oder zusammenführen. Getrennte Kopien bleiben auch nach dem Hinzufügen eines weiteren Stores getrennt.",
       bullets: [
         "Identität nach (Store, native ID), ohne Sequels zu vermischen",
         "Wähle die primäre Kopie mit einem Klick",

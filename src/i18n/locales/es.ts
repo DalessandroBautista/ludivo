@@ -169,7 +169,7 @@ export const es = {
       eyebrow: "Control de duplicados",
       title: "Cero fusiones a ciegas",
       description:
-        "La identidad es (proveedor, id nativo), nunca el título suelto. Agrupa copias entre tiendas con veto automático de secuelas y te deja separar o fusionar a mano.",
+        "La identidad es (proveedor, id nativo), nunca el título suelto. Agrupa copias entre tiendas con veto automático de secuelas y te deja separar o fusionar a mano. Si separás dos copias, siguen separadas aunque agregues otra tienda.",
       bullets: [
         "Identidad por (tienda, id nativo), sin mezclar secuelas",
         "Elegís qué copia es la principal con un clic",

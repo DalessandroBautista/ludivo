@@ -3,7 +3,6 @@ import { Reveal } from "./Reveal";
 
 export interface StatsData {
   downloads: number | null;
-  version: string | null;
 }
 
 interface StatsRowProps {

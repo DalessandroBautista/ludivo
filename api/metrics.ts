@@ -2,17 +2,7 @@
 // - "web": archivos de nombre fijo (Ludivo-setup.exe, ...), los que bajan los botones de la web.
 // - "github": archivos con versión, que baja el actualizador de la app o alguien desde GitHub.
 // - "opens": consultas a latest.json; la app la pide cada vez que se abre.
-interface ReleaseAsset {
-  name: string;
-  download_count: number;
-}
-
-interface Release {
-  tag_name: string;
-  draft: boolean;
-  published_at: string | null;
-  assets: ReleaseAsset[];
-}
+import { fetchReleases } from "../server/github-releases.ts";
 
 type Os = "windows" | "msi" | "linux";
 
@@ -30,9 +20,6 @@ interface VersionRow {
   github: Counts;
   opens: number;
 }
-
-const RELEASES_URL =
-  "https://api.github.com/repos/DalessandroBautista/ludivo/releases?per_page=100";
 
 const STABLE_NAMES = new Set(["ludivo-setup.exe", "ludivo-setup.msi", "ludivo.appimage"]);
 
@@ -70,12 +57,7 @@ function json(body: unknown, status: number, cacheControl: string): Response {
 
 export async function GET(): Promise<Response> {
   try {
-    const res = await fetch(RELEASES_URL, {
-      headers: { Accept: "application/vnd.github+json", "User-Agent": "ludivo-web" }
-    });
-    if (!res.ok) throw new Error(`GitHub responded ${res.status}`);
-    const data: unknown = await res.json();
-    if (!Array.isArray(data)) throw new Error("Unexpected GitHub payload");
+    const data = await fetchReleases();
 
     const versions: VersionRow[] = [];
     const web = empty();
@@ -83,7 +65,7 @@ export async function GET(): Promise<Response> {
     let opens = 0;
     let testExcluded = 0;
 
-    for (const release of data as Release[]) {
+    for (const release of data) {
       if (!release || release.draft) continue;
       const row: VersionRow = {
         version: release.tag_name,
@@ -105,7 +87,7 @@ export async function GET(): Promise<Response> {
       }
       const tests = TEST_DOWNLOADS[release.tag_name] ?? {};
       for (const os of ["windows", "msi", "linux"] as const) {
-        const skip = Math.min(tests[os] ?? 0, row.web[os]);
+        const skip = Math.max(0, Math.min(tests[os] ?? 0, row.web[os]));
         row.web[os] -= skip;
         row.web.total -= skip;
         testExcluded += skip;

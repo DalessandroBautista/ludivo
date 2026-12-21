@@ -32,7 +32,8 @@ export default function App() {
 
   const locale = getLocaleByCode(lang) ?? LOCALES[1];
   const t = useMemo(() => resolveCopy(lang), [lang]);
-  const version = stats?.version ?? INSTALLER_INFO.version;
+  // La versión visible debe coincidir con los hashes, incluso con estadísticas en caché.
+  const version = INSTALLER_INFO.version;
 
   // Replace root `/` (or non-slug path) with `/<slug>/` on initial load without reload
   useEffect(() => {
@@ -77,14 +78,13 @@ export default function App() {
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((data: unknown) => {
         if (!alive || !data || typeof data !== "object") return;
-        const payload = data as { downloads?: unknown; version?: unknown };
+        const payload = data as { downloads?: unknown };
         setStats({
-          downloads: typeof payload.downloads === "number" ? payload.downloads : null,
-          version: typeof payload.version === "string" ? payload.version : null
+          downloads: typeof payload.downloads === "number" ? payload.downloads : null
         });
       })
       .catch(() => {
-        if (alive) setStats({ downloads: null, version: null });
+        if (alive) setStats({ downloads: null });
       });
     return () => {
       alive = false;

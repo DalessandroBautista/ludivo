@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "check:types": "tsc --noEmit && tsc -p tsconfig.api.json",
+    "test:api": "node --experimental-strip-types --test tests/releases.test.mjs",
+    "build": "pnpm check:types && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -16,6 +18,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.20.8",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "@vitejs/plugin-react": "^4.4.1",

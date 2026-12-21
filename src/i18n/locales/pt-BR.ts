@@ -171,7 +171,7 @@ export const ptBR: Copy = {
       eyebrow: "Controle de duplicados",
       title: "Zero fusões às cegas",
       description:
-        "A identidade é (fornecedor, id nativo), nunca o título solto. Agrupa cópias entre lojas com veto automático de sequências e deixa você separar ou fundir manualmente.",
+        "A identidade é (fornecedor, id nativo), nunca o título solto. Agrupa cópias entre lojas com veto automático de sequências e deixa você separar ou fundir manualmente. As cópias que você separa continuam separadas quando adiciona outra loja.",
       bullets: [
         "Identidade por (loja, id nativo), sem misturar sequências",
         "Escolha qual cópia é a principal com um clique",
