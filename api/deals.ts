@@ -2,7 +2,7 @@
 // La clave vive en la variable ITAD_API_KEY de Vercel, no en la app.
 //
 // GET /api/deals?country=AR&steam=221100,532790
-// -> { deals: { "221100": { price, regular, cut, currency, shop, url } } }
+// -> { deals: { "221100": { price, regular, cut, currency, shop, url, affiliate } } }
 
 const ITAD = "https://api.isthereanydeal.com";
 const STEAM_SHOP = 61;
@@ -50,6 +50,26 @@ async function post<T>(path: string, key: string, body: unknown, extra: Record<s
   return (await res.json()) as T;
 }
 
+// Decisión sobre enlaces de afiliado (2026-12-21): los términos de la API de
+// IsThereAnyDeal (https://docs.isthereanydeal.com/, sección Terms of Service)
+// dicen: "You MUST NOT change provided data in any way. This means that you
+// can't remove affiliate tags from the URLs, change prices and so on. You MAY
+// use only part of data provided and enrich them from your own sources."
+// El `url` que devuelve ITAD es un enlace de redirección propio con sus
+// etiquetas de afiliado: reemplazarlo o envolverlo con afiliados nuestros
+// modificaría el dato provisto. Por eso NO se toca la URL y `affiliate` es
+// siempre false. La infraestructura (campo en la respuesta + aviso en la app)
+// queda lista por si ITAD autoriza explícitamente afiliados propios; las
+// variables previstas por tienda serían GOG_AFFILIATE ("GOG"), HUMBLE_PARTNER
+// ("Humble Store") y GMG_AFFILIATE ("Green Man Gaming").
+export function affiliateDeal(
+  _shop: string,
+  url: string,
+  _env: Record<string, string | undefined> = process.env
+): { url: string; affiliate: boolean } {
+  return { url, affiliate: false };
+}
+
 export async function GET(request: Request): Promise<Response> {
   const key = process.env.ITAD_API_KEY;
   if (!key) return json({ error: "deals_not_configured" }, 503, 300);
@@ -83,13 +103,15 @@ export async function GET(request: Request): Promise<Response> {
         .filter((deal) => deal.cut > 0)
         .sort((a, b) => a.price.amount - b.price.amount)[0];
       if (!appid || !best) continue;
+      const linked = affiliateDeal(best.shop.name, best.url);
       deals[appid] = {
         price: best.price.amount,
         regular: best.regular.amount,
         cut: best.cut,
         currency: best.price.currency,
         shop: best.shop.name,
-        url: best.url
+        url: linked.url,
+        affiliate: linked.affiliate
       };
     }
     return json({ deals }, 200, 6 * 3600);
