@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "check:types": "tsc --noEmit && tsc -p tsconfig.api.json",
-    "test:api": "node --experimental-strip-types --test tests/releases.test.mjs",
+    "test:api": "node --experimental-strip-types --test tests/releases.test.mjs tests/deals.test.mjs",
     "build": "pnpm check:types && vite build",
     "preview": "vite preview"
   },
