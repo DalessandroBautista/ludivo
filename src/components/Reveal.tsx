@@ -6,10 +6,16 @@ interface RevealProps {
   delay?: number;
 }
 
+/** Al tomar un HTML prerenderizado todo arranca a la vista: ocultarlo sería un parpadeo. */
+let startVisible = false;
+export function revealAllOnStart(): void {
+  startVisible = true;
+}
+
 export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(() => {
-    if (typeof window === "undefined") return true;
+    if (typeof window === "undefined" || startVisible) return true;
     return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   });
 

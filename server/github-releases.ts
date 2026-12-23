@@ -2,6 +2,9 @@
 export interface ReleaseAsset {
   name: string;
   download_count: number;
+  /** Descarga directa; sólo se aceptan enlaces de GitHub. */
+  url?: string;
+  size?: number;
 }
 
 export interface Release {
@@ -10,6 +13,19 @@ export interface Release {
   prerelease: boolean;
   published_at: string | null;
   assets: ReleaseAsset[];
+  body?: string;
+  html_url?: string;
+}
+
+/** Sólo enlaces https de GitHub: lo que llega del API no se publica a ciegas. */
+function githubUrl(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && url.hostname === "github.com" ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 const RELEASES_URL =
@@ -46,8 +62,16 @@ function parseRelease(value: unknown): Release {
       throw new Error("GitHub devolvió un asset inválido");
     }
 
-    return { name: asset.name, download_count: asset.download_count };
+    const url = githubUrl(asset.browser_download_url);
+    const size = typeof asset.size === "number" && Number.isSafeInteger(asset.size) && asset.size >= 0 ? asset.size : undefined;
+    return {
+      name: asset.name,
+      download_count: asset.download_count,
+      ...(url ? { url } : {}),
+      ...(size !== undefined ? { size } : {}),
+    };
   });
+  const htmlUrl = githubUrl(value.html_url);
 
   return {
     tag_name: value.tag_name,
@@ -55,6 +79,8 @@ function parseRelease(value: unknown): Release {
     prerelease: value.prerelease,
     published_at: value.published_at,
     assets,
+    ...(typeof value.body === "string" ? { body: value.body } : {}),
+    ...(htmlUrl ? { html_url: htmlUrl } : {}),
   };
 }
 

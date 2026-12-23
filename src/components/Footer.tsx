@@ -1,5 +1,4 @@
 import { INSTALLER_INFO, type Copy, type Lang } from "../i18n";
-import { RELEASES_URL } from "./Header";
 import { LanguageMenu } from "./LanguageMenu";
 
 interface FooterProps {
@@ -26,7 +25,7 @@ export function Footer({ lang, onLangChange, t }: FooterProps) {
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[14px] text-muted">
             <a
-              href={RELEASES_URL}
+              href="#versiones"
               className="inline-flex min-h-[36px] items-center transition-colors hover:text-ink"
             >
               {t.footer.news}

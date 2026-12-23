@@ -15,7 +15,8 @@ const VIEWS = [
 const SUBSCRIPTIONS = 2;
 
 export function ExploreApp({ t, shot }: ExploreAppProps) {
-  const [active, setActive] = useState(() => window.location.hash === "#suscripciones" ? SUBSCRIPTIONS : 0);
+  // El hash se lee después de montar: el HTML prerenderizado arranca en la primera vista.
+  const [active, setActive] = useState(0);
   const view = VIEWS[active];
   const copy = t.featureSections[view.key];
   const image = `/screenshots/${view.file}-${shot}-1600.webp`;
@@ -25,6 +26,7 @@ export function ExploreApp({ t, shot }: ExploreAppProps) {
     const syncHash = () => {
       if (window.location.hash === "#suscripciones") setActive(SUBSCRIPTIONS);
     };
+    syncHash();
     window.addEventListener("hashchange", syncHash);
     return () => window.removeEventListener("hashchange", syncHash);
   }, []);

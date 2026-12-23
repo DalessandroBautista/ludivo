@@ -267,6 +267,20 @@ export const fr: Copy = {
         "AppImage pour x86_64, détecte Steam et Lutris. Rendez-le exécutable (chmod +x) et lancez-le ; il se met aussi à jour tout seul. Sur le Steam Deck, ajoutez-le à Steam avec l’option de lancement --play."
     }
   },
+  history: {
+    eyebrow: "Historique",
+    title: "Versions précédentes",
+    subtitle: "Un changement ne vous plaît pas ? Téléchargez la version de votre choix et installez-la par-dessus : votre bibliothèque et vos réglages sont conservés.",
+    updateNote: "À l’ouverture, Ludivo signale qu’une nouvelle version existe, mais ne se met jamais à jour tout seul. Pour ne plus voir l’avis, désactivez « Rechercher les mises à jour à l’ouverture de Ludivo » dans les Réglages.",
+    current: "Actuelle",
+    loading: "Chargement des versions…",
+    error: "Impossible de charger l’historique.",
+    allOnGithub: "Tout voir sur GitHub",
+    showAll: "Tout voir ({count})",
+    showLess: "Voir moins",
+    notes: "Changements",
+    noNotes: "Pas de notes pour cette version."
+  },
   faq: {
     eyebrow: "Questions fréquentes",
     title: "Questions",

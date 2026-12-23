@@ -28,6 +28,14 @@ export const LOCALES: readonly LocaleConfig[] = [
 
 export const STORAGE_KEY = "ludivo.lang";
 
+/** Dirección pública del sitio: la usan canonical, hreflang, sitemap y Open Graph. */
+export const SITE_URL = "https://ludivo.vercel.app";
+
+/** El español vive en la raíz; el resto, en su carpeta. */
+export function localePath(locale: LocaleConfig): string {
+  return locale.slug === "es" ? "/" : `/${locale.slug}/`;
+}
+
 const PARTIAL_DICTIONARIES: Record<Lang, DeepPartial<Copy>> = {
   es,
   en,
@@ -148,6 +156,16 @@ function upsertMeta(attr: "name" | "property", key: string, content: string): vo
   el.setAttribute("content", content);
 }
 
+function upsertCanonical(href: string): void {
+  let el = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  if (!el) {
+    el = document.createElement("link");
+    el.setAttribute("rel", "canonical");
+    document.head.appendChild(el);
+  }
+  el.setAttribute("href", href);
+}
+
 function upsertHreflang(hreflang: string, href: string): void {
   let el = document.head.querySelector(
     `link[rel="alternate"][hreflang="${hreflang}"]`
@@ -173,9 +191,10 @@ export function syncDocumentLocale(lang: Lang, copy: Copy): void {
   upsertMeta("property", "og:description", copy.meta.ogDescription);
   upsertMeta("property", "og:locale", locale.ogLocale);
 
-  const origin = window.location.origin;
+  upsertMeta("property", "og:url", SITE_URL + localePath(locale));
+  upsertCanonical(SITE_URL + localePath(locale));
   for (const loc of LOCALES) {
-    upsertHreflang(loc.htmlLang, `${origin}/${loc.slug}/`);
+    upsertHreflang(loc.htmlLang, SITE_URL + localePath(loc));
   }
-  upsertHreflang("x-default", `${origin}/`);
+  upsertHreflang("x-default", `${SITE_URL}/`);
 }

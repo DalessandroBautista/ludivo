@@ -6,6 +6,7 @@ import {
   getLocaleBySlug,
   INSTALLER_INFO,
   LOCALES,
+  localePath,
   resolveCopy,
   saveStoredLang,
   syncDocumentLocale,
@@ -22,13 +23,17 @@ import { LaunchVideo } from "./components/LaunchVideo";
 import { BentoGrid } from "./components/BentoGrid";
 import { DownloadSection } from "./components/DownloadSection";
 import { Faq } from "./components/Faq";
+import { ReleaseHistory } from "./components/ReleaseHistory";
 import { FinalCta } from "./components/FinalCta";
 import { Footer } from "./components/Footer";
 
-export default function App() {
-  const [lang, setLang] = useState<Lang>(() => detectInitialLang());
+export default function App({ initialLang }: { initialLang?: Lang } = {}) {
+  // `initialLang` lo usa el prerender de cada idioma; en el navegador manda la URL.
+  const [lang, setLang] = useState<Lang>(() => initialLang ?? detectInitialLang());
   const [stats, setStats] = useState<StatsData | null>(null);
-  const [recommendedOS] = useState(() => detectAvailableInstaller());
+  // Se detecta al montar: el HTML prerenderizado no sabe qué sistema tiene quien entra.
+  const [recommendedOS, setRecommendedOS] = useState<ReturnType<typeof detectAvailableInstaller>>(null);
+  useEffect(() => setRecommendedOS(detectAvailableInstaller()), []);
 
   const locale = getLocaleByCode(lang) ?? LOCALES[1];
   const t = useMemo(() => resolveCopy(lang), [lang]);
@@ -37,12 +42,13 @@ export default function App() {
 
   // Replace root `/` (or non-slug path) with `/<slug>/` on initial load without reload
   useEffect(() => {
+    // El español es la raíz: no hace falta mover la URL.
     const slugInUrl = extractSlugFromPath(window.location.pathname);
-    if (!slugInUrl) {
-      const nextPath = `/${locale.slug}/${window.location.search}${window.location.hash}`;
+    if (!slugInUrl && locale.slug !== "es") {
+      const nextPath = `${localePath(locale)}${window.location.search}${window.location.hash}`;
       window.history.replaceState(null, "", nextPath);
     }
-  }, [locale.slug]);
+  }, [locale]);
 
   // Keep <html lang>, title, meta tags, og:locale and hreflang links in sync
   useEffect(() => {
@@ -53,10 +59,8 @@ export default function App() {
   useEffect(() => {
     function onPopState() {
       const slug = extractSlugFromPath(window.location.pathname);
-      const fromSlug = getLocaleBySlug(slug);
-      if (fromSlug) {
-        setLang(fromSlug.code);
-      }
+      // Sin carpeta de idioma es la raíz, que es el español.
+      setLang(getLocaleBySlug(slug)?.code ?? "es");
     }
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
@@ -65,7 +69,7 @@ export default function App() {
   const handleLangChange = useCallback((nextLang: Lang) => {
     const nextLocale = getLocaleByCode(nextLang) ?? LOCALES[1];
     saveStoredLang(nextLocale.code);
-    const nextUrl = `/${nextLocale.slug}/${window.location.search}${window.location.hash}`;
+    const nextUrl = `${localePath(nextLocale)}${window.location.search}${window.location.hash}`;
     if (window.location.pathname + window.location.search + window.location.hash !== nextUrl) {
       window.history.pushState(null, "", nextUrl);
     }
@@ -101,9 +105,10 @@ export default function App() {
         <PlayShowcase t={t} shot={locale.slug} />
         <ExploreApp t={t} shot={locale.slug} />
         <StatsRow t={t} htmlLang={locale.htmlLang} stats={stats} />
-        <LaunchVideo t={t} />
+        <LaunchVideo t={t} htmlLang={locale.htmlLang} />
         <BentoGrid t={t} />
         <DownloadSection t={t} os={recommendedOS} version={version} />
+        <ReleaseHistory t={t} htmlLang={locale.htmlLang} />
         <Faq t={t} />
         <FinalCta t={t} os={recommendedOS} />
       </main>

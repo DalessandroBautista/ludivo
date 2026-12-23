@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { Copy } from "../i18n";
 import { Reveal } from "./Reveal";
 import "./LaunchVideo.css";
 
 interface LaunchVideoProps {
   t: Copy;
+  /** Idioma de la página (`<html lang>`). */
+  htmlLang: string;
 }
 
 type VideoLanguage = "es" | "en" | "pt";
@@ -67,10 +69,8 @@ function mediaFor(film: Film, lang: VideoLanguage) {
   };
 }
 
-export function LaunchVideo({ t }: LaunchVideoProps) {
-  const [pageLanguage, setPageLanguage] = useState(() =>
-    typeof document === "undefined" ? "en" : document.documentElement.lang || "en"
-  );
+export function LaunchVideo({ t, htmlLang }: LaunchVideoProps) {
+  const pageLanguage = htmlLang || "en";
   const [film, setFilm] = useState<Film>("trailer");
   const [selectedLanguage, setSelectedLanguage] = useState<VideoLanguage | null>(null);
   const [loadedSource, setLoadedSource] = useState<string | null>(null);
@@ -83,13 +83,6 @@ export function LaunchVideo({ t }: LaunchVideoProps) {
   const copy = strings[uiLanguageForPage(pageLanguage)];
   const media = useMemo(() => mediaFor(film, videoLanguage), [film, videoLanguage]);
   const isLoaded = loadedSource === media.src;
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const observer = new MutationObserver(() => setPageLanguage(root.lang || "en"));
-    observer.observe(root, { attributes: true, attributeFilter: ["lang"] });
-    return () => observer.disconnect();
-  }, []);
 
   function loadAndPlay() {
     const player = playerRef.current;

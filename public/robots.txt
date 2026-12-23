@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /metricas
+
+Sitemap: https://ludivo.vercel.app/sitemap.xml

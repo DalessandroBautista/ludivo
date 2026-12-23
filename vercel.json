@@ -27,12 +27,12 @@
       "destination": "/metricas.html"
     },
     {
-      "source": "/(es|en|pt|fr|de)",
-      "destination": "/index.html"
+      "source": "/:lang(es|en|pt|fr|de)",
+      "destination": "/:lang/index.html"
     },
     {
-      "source": "/(es|en|pt|fr|de)/(.*)",
-      "destination": "/index.html"
+      "source": "/:lang(es|en|pt|fr|de)/:path*",
+      "destination": "/:lang/index.html"
     }
   ]
 }
