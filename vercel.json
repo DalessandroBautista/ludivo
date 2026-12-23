@@ -17,7 +17,7 @@
     },
     {
       "source": "/download/msi",
-      "destination": "https://github.com/DalessandroBautista/ludivo/releases/download/v0.8.0/Ludivo-setup.msi",
+      "destination": "https://github.com/DalessandroBautista/ludivo/releases/latest/download/Ludivo-setup.msi",
       "permanent": false
     }
   ],
